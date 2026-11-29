@@ -65,8 +65,23 @@ def _canvas(path, cover):
     dx0, dy0 = max(0, x0), max(0, y0)
     ww, hh = min(nw - sx0, CW - dx0), min(nh - sy0, CH - dy0)
     c[dy0:dy0 + hh, dx0:dx0 + ww] = r[sy0:sy0 + hh, sx0:sx0 + ww]
-    c = (c.astype(np.float32) * 0.92)
-    return cv2.cvtColor(c.astype(np.uint8), cv2.COLOR_BGR2RGB).astype(np.float32)
+    # recolour to the film's dark-blue theme: black -> deep navy, white -> light cyan-blue
+    lum = cv2.cvtColor(c, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0
+    if path.endswith('ecg.png'):          # paper becomes navy, trace becomes bright
+        lum = 1.0 - lum
+        lum = np.clip((lum - 0.02) / 0.98, 0, 1)
+    return _theme(lum)
+
+
+THEME_STOPS = np.array([0.0, 0.30, 0.65, 1.0])
+THEME_RGB = np.array([[5, 12, 30], [16, 46, 104], [62, 138, 214], [196, 230, 255]], np.float32)
+
+
+def _theme(lum):
+    out = np.empty(lum.shape + (3,), np.float32)
+    for ch in range(3):
+        out[..., ch] = np.interp(lum, THEME_STOPS, THEME_RGB[:, ch])
+    return out
 
 
 def _mask():
