@@ -3,6 +3,11 @@ Renders one segment [start_frame, end_frame) to a video-only file."""
 import subprocess, sys, numpy as np, cv2
 src, bg, plate_path, out, s0, s1, opacity = sys.argv[1:8]
 s0, s1, opacity = int(s0), int(s1), float(opacity)
+overlay = None
+if len(sys.argv) > 9:                     # optional: real images in the Imaging history cards
+    import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from cards import CardOverlay
+    overlay = CardOverlay(sys.argv[8], sys.argv[9], 2.0)
 W, H, w, h = 3840, 2160, 1920, 1080
 FS, fs = W * H * 3, w * h * 3
 plate = np.load(plate_path).astype(np.float32)          # 1080p
@@ -37,6 +42,8 @@ while n < n_frames:
     O = np.frombuffer(A, np.uint8).reshape(H, W, 3).astype(np.float32)
     G = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32)
     res = O + k * (G - plate4k)
+    if overlay is not None:
+        overlay.apply(s0 + n, res)
     enc.stdin.write(np.clip(res + 0.5, 0, 255).astype(np.uint8).tobytes())
     n += 1
 enc.stdin.close(); enc.wait()
