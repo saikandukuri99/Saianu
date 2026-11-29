@@ -100,16 +100,31 @@ def fix_ring(f):
     g[:70] = 0
     n, lab, st, _ = cv2.connectedComponentsWithStats(g)
     ring = np.zeros_like(g)
+    dots = []
     for i in range(1, n):
         x, y, w, h, a = st[i]
         dot = w <= 16 and h <= 16 and a >= 0.4 * w * h
         solid = w > 100 and a > 0.25 * w * h
-        if a >= 6 and not dot and not solid:
+        if dot and a >= 6:
+            dots.append((x + w / 2, y + h / 2))
+        elif a >= 6 and not solid:
             ring[lab == i] = 1
-    if not ring.any():
+    # how much of the purple Approve button is on screen (0 before 61.6 s)
+    pres = ((B > R + 40) & (B > G + 40) & (B > 90))[70:135, 60:300].sum()
+    pres2 = ((B > R + 15) & (B > G + 15) & (B > 45))[70:135, 60:300].sum()
+    pvis = float(np.clip(max(pres / 10000.0, (pres2 - 300) / 6000.0), 0, 1))
+    if not ring.any() and not dots:
         return f
     rd = cv2.dilate(ring, K5)
-    inp = cv2.inpaint(c, cv2.dilate(rd, K3), 4, cv2.INPAINT_TELEA)
+    dotm = np.zeros_like(g)
+    for cx, cy in dots:   # target dot plus its grey circle (sits left-below of the dot)
+        cv2.rectangle(dotm, (int(cx - 24), int(cy - 14)), (int(cx + 10), int(cy + 16)), 1, -1)
+    hide = dotm if pvis < 1 else np.zeros_like(g)
+    inp = cv2.inpaint(c, cv2.dilate(np.maximum(rd, hide), K3), 4, cv2.INPAINT_TELEA)
+    if hide.any():
+        # inside the dot box: original dot shows only as far as the button is on screen
+        hm = cv2.GaussianBlur(hide.astype(np.float32), (0, 0), 1.5)[..., None] * pvis
+        inp = np.clip(inp * (1 - hm) + c * hm, 0, 255).astype(np.uint8)
     src = ci.astype(np.float32); bgv = inp.astype(np.float32)
     gr_src = src[..., 1] - src[..., 0]; gr_bg = bgv[..., 1] - bgv[..., 0]
     a = np.clip((gr_src - gr_bg) / 70.0, 0, 1) * rd
@@ -117,7 +132,7 @@ def fix_ring(f):
     col = np.median(src[strong], axis=0) if strong.sum() > 20 else np.array([140, 222, 160], np.float32)
     dx, dy = 2, -13
     M = np.float32([[1, 0, dx], [0, 1, dy]])
-    a2 = cv2.warpAffine(a, M, (cw, ch))[..., None]
+    a2 = cv2.warpAffine(a, M, (cw, ch))[..., None] * pvis
     out = bgv * (1 - a2) + col[None, None, :] * a2
     f[oy:oy + ch, ox:ox + cw] = np.clip(out, 0, 255).astype(np.uint8)
     return f
