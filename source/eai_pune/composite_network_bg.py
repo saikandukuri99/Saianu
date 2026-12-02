@@ -17,6 +17,9 @@ def reader(path, f0):
                              '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=FS * 2)
 
 plate = np.fromfile(PLATE, np.uint8).reshape(H, W, 3).astype(np.float32)
+_q = cv2.imread(PLATE.replace('plate.raw', 'qr/new.png'), 0)
+_ys, _xs = np.nonzero(_q < 128)
+QRDARK = (_q[_ys.min():_ys.max() + 1, _xs.min():_xs.max() + 1] < 128).astype(np.float32)
 CLEAN = np.fromfile(PLATE.replace('plate.raw', 'clean6330.raw'), np.uint8).reshape(H, W, 3)
 pr, pb = reader(REF, F0), reader(BG, F0)
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
@@ -91,6 +94,37 @@ def fix_ripple(f):
     f[y0:y1, x0:x1] = np.clip(cur * (1 - a) + rep * a + 0.5, 0, 255).astype(np.uint8)
     return f
 
+def fix_qr(f):
+    # replace the end-card QR modules with the new QR, matching the card's current brightness
+    rx, ry = 440, 450
+    reg = f[ry:800, rx:800]
+    g = reg.min(2).astype(np.float32)
+    L = np.percentile(g, 99.5)
+    if L < 40: return f
+    card = (g > 0.6 * L).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(card)
+    if n < 2: return f
+    i = 1 + np.argmax(st[1:, 4]); x, y, w, h, a = st[i]
+    if w < 60 or h < 60 or abs(w - h) > 0.15 * w: return f
+    # inside of the rounded card: convex hull of the card shape, eroded a little
+    cnts, _ = cv2.findContours((lab == i).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    hull = np.zeros_like(card)
+    cv2.fillPoly(hull, [cv2.convexHull(max(cnts, key=cv2.contourArea))], 1)
+    hull = cv2.erode(hull, K5)
+    dk = (g < 0.45 * L) & (hull > 0)
+    if dk.sum() < 50: return f
+    yy, xx = np.nonzero(dk)
+    x0, x1, y0, y1 = xx.min(), xx.max() + 1, yy.min(), yy.max() + 1
+    s_ = max(x1 - x0, y1 - y0); x1, y1 = x0 + s_, y0 + s_
+    box = reg[y0:y1, x0:x1].astype(np.float32)
+    bg = box.min(2)
+    light = box[bg > 0.6 * L].reshape(-1, 3); dark = box[bg < 0.45 * L].reshape(-1, 3)
+    lw = np.median(light, 0) if len(light) else np.array([L] * 3)
+    dc = np.median(dark, 0) if len(dark) else np.array([0, 0, 0])
+    d = cv2.resize(QRDARK, (s_, s_), interpolation=cv2.INTER_AREA)[..., None]
+    reg[y0:y1, x0:x1] = np.clip(lw * (1 - d) + dc * d + 0.5, 0, 255).astype(np.uint8)
+    return f
+
 def fix_ring(f):
     ox, oy, cw, ch = 1320, 770, 560, 240
     c = f[oy:oy + ch, ox:ox + cw].copy()
@@ -146,6 +180,7 @@ for k in range(N):
     if 27.0 <= t <= 31.6: f = remove_dots(f)
     if 55.9 <= t <= 62.62: f = fix_ring(f)
     if 62.62 < t < 63.3: f = fix_ripple(f)
+    if t >= 95.9: f = fix_qr(f)
     ff = f.astype(np.float32)
     # foreground mask from difference to the empty background plate
     d = np.abs(ff - plate).sum(2)
