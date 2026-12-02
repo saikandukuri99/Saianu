@@ -109,3 +109,65 @@ if __name__ == '__main__':
     cv2.imwrite('tc/removed_96.png', cv2.cvtColor(np.clip(o, 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
     o = process(80, fr[80].astype(np.float32))
     cv2.imwrite('tc/removed_80_zoom.png', cv2.cvtColor(np.clip(o, 0, 255).astype(np.uint8)[580:700, 340:1000], cv2.COLOR_RGB2BGR))
+
+
+# ---- new title text: "Solix Application Retirement" (same font, colour and outline, sized to fit) ----
+from PIL import Image, ImageDraw, ImageFont
+NEW_TITLE = 'Solix Application Retirement'
+TITLE_FONT = '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'
+TITLE_SIZE = 119.5
+TITLE_BASELINE = 550.0          # reference-frame (frame 96) coordinates
+TITLE_COLOR = np.array([234, 241, 255], np.float32)
+_TL = None
+
+def _title_layer():
+    global _TL
+    if _TL is None:
+        S = 4
+        f = ImageFont.truetype(TITLE_FONT, TITLE_SIZE * S)
+        w = f.getlength(NEW_TITLE) / S
+        x = cx - w / 2.0
+        def draw(stroke):
+            img = Image.new('L', (1920 * S, 1080 * S))
+            ImageDraw.Draw(img).text((x * S, TITLE_BASELINE * S), NEW_TITLE, font=f, fill=255, anchor='ls',
+                                     stroke_width=stroke * S, stroke_fill=255)
+            return np.asarray(img.resize((1920, 1080), Image.LANCZOS), np.float32) / 255.0
+        fill = draw(0)
+        outline = np.clip(draw(3) - fill, 0, 1) * 0.6          # thin dark outline
+        alpha = np.clip(fill + outline, 0, 1)
+        color = fill[..., None] * TITLE_COLOR + outline[..., None] * np.array([4, 7, 16], np.float32)
+        _TL = (color, alpha)
+    return _TL
+
+TROWS = T['track']['title']
+
+def title_alpha(f):
+    if f in AL['title']:
+        return AL['title'][f]
+    r = TROWS.get(str(f))
+    if f >= 100 and r:                     # dissolve into scene 1
+        return float(np.clip(r[2], 0, 1)) if r[0] > 0.15 else 0.0
+    return 1.0 if f in DY['title'] else 0.0
+
+_process_rings = process
+
+def process(f, img):
+    out = _process_rings(f, img)
+    if f > LAST or f not in DY['title']:
+        return out
+    fade = float(np.clip(img[:80, :80].mean() / pc, 0, 1))
+    if fade > 0.9: fade = 1.0
+    s = kf(f) / kf(96)
+    M = np.array([[s, 0, cx - s * cx], [0, s, cy - s * cy + DY['title'][f]]], np.float32)
+    # erase the old title (and its outline)
+    old = cv2.warpAffine(core96[1].astype(np.uint8) * 255, M, (1920, 1080), flags=cv2.INTER_LINEAR) > 30
+    old = cv2.dilate(old.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=5) > 0
+    out[old] = plate[old] * fade
+    # draw the new title with the old title's opacity / rise / push-in
+    a = title_alpha(f)
+    if a > 0:
+        color, alpha = _title_layer()
+        c = cv2.warpAffine(color, M, (1920, 1080), flags=cv2.INTER_LINEAR)
+        al = cv2.warpAffine(alpha, M, (1920, 1080), flags=cv2.INTER_LINEAR)[..., None] * a
+        out[:] = out * (1 - al) + c * a
+    return out
