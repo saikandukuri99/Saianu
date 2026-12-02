@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Solix EDG Pune</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-Regular.otf); font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Medium.otf); font-weight: 500; }
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter-ExtraBold.otf); font-weight: 800; }
+:root {
+  --white: #f0f5fc; --muted: #94a8c9; --red: #e62430; --teal: #1abcb2; --amber: #f7a826; --green: #34ce78;
+  --glass: rgba(20, 44, 92, 0.55); --glass-hi: rgba(30, 62, 124, 0.62); --edge: rgba(130, 175, 255, 0.28);
+}
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; font-family: Inter, sans-serif; color: var(--white); }
+#bg { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 85% at 50% 42%, #10306a 0%, #0a1f4a 38%, #050f2a 75%, #030a1e 100%); }
+#bgcool { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 75% 85% at 50% 42%, #1a2a4a 0%, #121e38 40%, #070d1d 78%, #04081a 100%); }
+#glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 45% 30% at 50% 72%, rgba(230, 36, 48, 0.22), rgba(230, 36, 48, 0) 70%); }
+canvas { position: absolute; inset: 0; }
+#ui { position: absolute; inset: 0; }
+#vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 85% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0, 4, 14, 0.55) 100%); }
+#fade { position: absolute; inset: 0; background: #02060f; opacity: 0; }
+.set { position: absolute; inset: 0; opacity: 0; }
+.abs { position: absolute; will-change: transform, opacity; }
+.glass { background: linear-gradient(160deg, rgba(40, 78, 150, 0.55), rgba(14, 32, 72, 0.62)); border: 1.5px solid var(--edge);
+  border-radius: 22px; box-shadow: 0 30px 60px rgba(0, 4, 20, 0.55), inset 0 1px 0 rgba(255,255,255,0.12); backdrop-filter: blur(14px); }
+.pill { border-radius: 999px; padding: 12px 26px; font-weight: 600; font-size: 26px; white-space: nowrap; }
+.label { font-weight: 700; font-size: 30px; text-align: center; white-space: nowrap; transform: translate(-50%, -50%); text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+.sub { color: var(--muted); font-weight: 500; }
+.tag { position: absolute; left: 64px; top: 54px; padding: 10px 24px; border-radius: 999px; font-weight: 700; font-size: 22px; letter-spacing: 2.5px; opacity: 0; }
+.super { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 46px; letter-spacing: -0.5px; text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+.kicker { font-size: 22px; letter-spacing: 4px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+svg.ic { display: block; }
+.stamp { position: absolute; padding: 18px 30px; border: 6px solid var(--red); border-radius: 16px; color: #ff5a62; font-weight: 800; font-size: 42px;
+  letter-spacing: 1px; background: rgba(70, 6, 14, 0.78); white-space: nowrap; box-shadow: 0 0 40px rgba(230,36,48,.35); }
+.row { display: flex; align-items: center; }
+.audit div { white-space: nowrap; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="bg"></div><div id="bgcool"></div><div id="glow"></div>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ui"></div>
+<div id="vig"></div>
+<div id="fade"></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

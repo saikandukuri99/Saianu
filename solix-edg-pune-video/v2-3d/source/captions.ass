@@ -1,0 +1,47 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,38,&H00FFFFFF,&H00FFFFFF,&H50140A04,&H50140A04,0,0,0,0,100,100,0,0,3,14,0,2,80,80,58,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:02.74,Cap,,0,0,0,,{\fad(120,120)}Solix Enterprise Data Governance.
+Dialogue: 0,0:00:03.04,0:00:05.37,Cap,,0,0,0,,{\fad(120,120)}In hospitals and pharma, every record
+Dialogue: 0,0:00:05.22,0:00:08.38,Cap,,0,0,0,,{\fad(120,120)}answers to someone: patients, regulators, auditors.
+Dialogue: 0,0:00:08.49,0:00:11.29,Cap,,0,0,0,,{\fad(120,120)}Now AI answers questions from those records.
+Dialogue: 0,0:00:11.40,0:00:13.28,Cap,,0,0,0,,{\fad(120,120)}When a regulator or your board
+Dialogue: 0,0:00:13.13,0:00:15.19,Cap,,0,0,0,,{\fad(120,120)}asks, a good answer isn't enough.
+Dialogue: 0,0:00:15.26,0:00:17.34,Cap,,0,0,0,,{\fad(120,120)}You have to show where it came from,
+Dialogue: 0,0:00:17.19,0:00:19.58,Cap,,0,0,0,,{\fad(120,120)}who could see it, and which rules applied.
+Dialogue: 0,0:00:20.11,0:00:23.18,Cap,,0,0,0,,{\fad(120,120)}Are you ready for the DPDP Act, in
+Dialogue: 0,0:00:23.03,0:00:26.70,Cap,,0,0,0,,{\fad(120,120)}full force from 2027, and the NDCT Rules?
+Dialogue: 0,0:00:27.30,0:00:30.13,Cap,,0,0,0,,{\fad(120,120)}Healthcare. When a breach is suspected, a hospital
+Dialogue: 0,0:00:29.98,0:00:32.37,Cap,,0,0,0,,{\fad(120,120)}must show who accessed a patient's record.
+Dialogue: 0,0:00:32.45,0:00:34.57,Cap,,0,0,0,,{\fad(120,120)}But the record is spread across four
+Dialogue: 0,0:00:34.42,0:00:36.70,Cap,,0,0,0,,{\fad(120,120)}systems, and the answer can take weeks.
+Dialogue: 0,0:00:37.00,0:00:40.03,Cap,,0,0,0,,{\fad(120,120)}With Solix EDG, patient records are tagged as
+Dialogue: 0,0:00:39.88,0:00:42.84,Cap,,0,0,0,,{\fad(120,120)}personal data in place, access is applied by
+Dialogue: 0,0:00:42.69,0:00:44.95,Cap,,0,0,0,,{\fad(120,120)}role, and every view is recorded.
+Dialogue: 0,0:00:45.02,0:00:46.67,Cap,,0,0,0,,{\fad(120,120)}The answer is already on file.
+Dialogue: 0,0:00:47.27,0:00:49.99,Cap,,0,0,0,,{\fad(120,120)}Pharma. Trial records must be kept for
+Dialogue: 0,0:00:49.84,0:00:53.45,Cap,,0,0,0,,{\fad(120,120)}years, frozen during an investigation, and disposed
+Dialogue: 0,0:00:53.30,0:00:55.28,Cap,,0,0,0,,{\fad(120,120)}of when no longer required.
+Dialogue: 0,0:00:55.35,0:00:57.39,Cap,,0,0,0,,{\fad(120,120)}Managed system by system, each
+Dialogue: 0,0:00:57.24,0:00:59.22,Cap,,0,0,0,,{\fad(120,120)}becomes a risk at inspection.
+Dialogue: 0,0:00:59.52,0:01:02.77,Cap,,0,0,0,,{\fad(120,120)}Solix EDG enforces retention and legal hold in
+Dialogue: 0,0:01:02.62,0:01:06.41,Cap,,0,0,0,,{\fad(120,120)}place, disposes on schedule, and records every action,
+Dialogue: 0,0:01:06.26,0:01:09.84,Cap,,0,0,0,,{\fad(120,120)}so inspection evidence is ready before anyone asks.
+Dialogue: 0,0:01:10.29,0:01:13.27,Cap,,0,0,0,,{\fad(120,120)}Every answer passes five checks: consistent,
+Dialogue: 0,0:01:13.12,0:01:16.22,Cap,,0,0,0,,{\fad(120,120)}traceable, reliable, governed and accountable.
+Dialogue: 0,0:01:16.33,0:01:18.84,Cap,,0,0,0,,{\fad(120,120)}Solix EDG works across the systems
+Dialogue: 0,0:01:18.69,0:01:20.36,Cap,,0,0,0,,{\fad(120,120)}you run, Solix or not.
+Dialogue: 0,0:01:20.48,0:01:22.99,Cap,,0,0,0,,{\fad(120,120)}For two decades, Solix has governed
+Dialogue: 0,0:01:22.84,0:01:25.55,Cap,,0,0,0,,{\fad(120,120)}the records of Fortune 2000 companies.
+Dialogue: 0,0:01:25.67,0:01:28.04,Cap,,0,0,0,,{\fad(120,120)}Now we govern the context behind your AI.
+Dialogue: 0,0:01:28.23,0:01:29.64,Cap,,0,0,0,,{\fad(120,120)}Solix EDG.
+Dialogue: 0,0:01:29.61,0:01:31.65,Cap,,0,0,0,,{\fad(120,120)}Governed context for every answer.
