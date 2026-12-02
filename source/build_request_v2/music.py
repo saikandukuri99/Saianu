@@ -154,8 +154,8 @@ add(boom * 0.6, TL[8]["s0"] + 0.5, 0.35)
 add(note(hz(81), 1.5, "bell"), TL[8]["s0"] + 0.55, 0.12)
 # badge dings in answer scene
 L8 = TL[7]
-for off in [0, 0.9, 2.2]:
-    add(note(hz(88), 0.6, "bell"), cue(7, 1) + off, 0.06)
+for tt_ in [cue(7, 1), cue(7, 2) + 1.0, cue(7, 2) + 2.1]:
+    add(note(hz(88), 0.6, "bell"), tt_, 0.06)
 # typing clicks
 q_start = cue(6, 1) - 0.2
 q_len = (TL[6]["dur"] - (cue(6, 1) - 0.25 - TL[6]["s0"]) - 0.9)

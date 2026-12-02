@@ -1,6 +1,10 @@
 # The Request: SAP & Oracle EBS (v2: two-voice, emotional)
 
-Voices (ElevenLabs, model eleven_v3, with emotion tags):
+**Final video:** `The_Request_v2_FINAL_1080p.mp4` (1920×1080, 30 fps, 1:32), with the voice-over, music and sound effects mixed in. The voice-over clips are in `voiceover/`.
+
+**Voice-over in this cut:** local neural TTS (Kokoro; female `af_heart`, male `am_michael`). Each phrase is shaped for emotion: speed, pitch (formant-preserving), an anxious tremolo for the stress, warm or bright EQ, real pauses, and added sighs, breaths and a soft chuckle. The ElevenLabs takes below are generated too, and `source/build_request_v2/mix.py` can swap them in once their audio host is reachable from this environment.
+
+ElevenLabs voices (model eleven_v3, with emotion tags):
 - **Female, Finance Lead**: *Tiffany – Warm, Conversational Narrator*. She carries the **problem**: stressed, frustrated, then curious, then relieved and happy.
 - **Male, Solix**: *Tommy – Warm, Confident American Narrator*. He carries the **solution**: warm, happy, confident, excited.
 

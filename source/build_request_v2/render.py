@@ -754,7 +754,7 @@ def sc_answer(C, t):
         cnt = eo(prog(T, 0.6 + i * 0.2, 2.2 + i * 0.2))
         draw_result(C, card, W // 2 - 400 + i * 800, 470 + (1 - a) * 60, a, cnt)
     for i, b in enumerate(["✓  Cites its source", "✓  Permission-checked", "✓  Audit-logged"]):
-        tb = cue(7, 1) - L["s0"] + (0 if i == 0 else (cue(7, 2) - cue(7, 1)) * (0.0 if i == 1 else 0.0) + (0.9 if i == 1 else 2.2))
+        tb = [cue(7, 1), cue(7, 2) + 1.0, cue(7, 2) + 2.1][i] - L["s0"]
         ba = eback(prog(T, tb, tb + 0.4))
         if ba > 0:
             pb = pill(b, (255, 255, 255, 240), (0, 90, 170), 26, "b", 24, 12)
