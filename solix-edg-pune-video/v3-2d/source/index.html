@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Solix EDG Pune 2D</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-Regular.otf); font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Medium.otf); font-weight: 500; }
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter-ExtraBold.otf); font-weight: 800; }
+:root { --white:#f2f6fc; --muted:#93a7c8; --dim:#5d7398; --red:#e62430; --red2:#ff4b55; --teal:#19bcb1; --amber:#f7a826; --green:#2fcf7a; --blue:#3d7bff; --ice:#8fd3ff;
+  --card:#11264f; --card2:#173264; --line:rgba(140,180,255,.16); --slate:#1e2a40; --slate2:#26344d; }
+html, body { margin:0; width:1920px; height:1080px; overflow:hidden; font-family:Inter, sans-serif; color:var(--white); background:#040b1f; }
+#bg { position:absolute; inset:0; background: radial-gradient(ellipse 80% 90% at 50% 40%, #0f2b62 0%, #0a1f4a 40%, #061230 75%, #030a1e 100%); }
+#cool { position:absolute; inset:0; opacity:0; background: radial-gradient(ellipse 80% 90% at 50% 40%, #18284a 0%, #121d38 42%, #0a1226 78%, #050a18 100%); }
+.blob { position:absolute; border-radius:50%; filter: blur(10px); }
+#b1 { width:1100px; height:1100px; left:-300px; top:-420px; background: radial-gradient(circle, rgba(61,123,255,.16), rgba(61,123,255,0) 65%); }
+#b2 { width:1000px; height:1000px; right:-320px; bottom:-460px; background: radial-gradient(circle, rgba(230,36,48,.10), rgba(230,36,48,0) 65%); }
+#stage { position:absolute; inset:0; }
+.set { position:absolute; inset:0; opacity:0; transform-origin:50% 50%; }
+.abs { position:absolute; }
+.card { background: linear-gradient(180deg, #17336a 0%, #102552 100%); border:1.5px solid var(--line); border-radius:22px;
+  box-shadow: 0 24px 50px rgba(0,5,22,.45), inset 0 1px 0 rgba(255,255,255,.06); box-sizing:border-box; }
+.card.slate { background: linear-gradient(180deg, #24324c 0%, #1b263c 100%); border-color: rgba(160,175,205,.14); }
+.row { display:flex; align-items:center; }
+.col { display:flex; flex-direction:column; }
+.center { display:flex; align-items:center; justify-content:center; }
+.pill { border-radius:999px; padding:12px 26px; font-weight:600; font-size:26px; white-space:nowrap; box-sizing:border-box; }
+.tag { position:absolute; left:64px; top:54px; padding:10px 22px; border-radius:999px; font-weight:700; font-size:21px; letter-spacing:3px; opacity:0; }
+.super { position:absolute; left:0; right:0; text-align:center; font-weight:600; font-size:46px; letter-spacing:-.5px; opacity:0; }
+.kicker { font-size:21px; letter-spacing:4px; font-weight:700; color:var(--muted); text-transform:uppercase; }
+.sub { color:var(--muted); font-weight:500; }
+.badge { border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; }
+.stamp { position:absolute; padding:16px 30px; border:6px solid var(--red); border-radius:14px; color:#ff5a63; font-weight:800; font-size:42px;
+  letter-spacing:1px; background:rgba(60,6,14,.86); white-space:nowrap; opacity:0; }
+.mono { font-variant-numeric: tabular-nums; }
+svg { overflow:visible; }
+.wm span.l { display:inline-block; }
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="cool"></div>
+<div id="b1" class="blob"></div><div id="b2" class="blob"></div>
+<div id="stage"></div>
+<div id="fade" style="position:absolute;inset:0;background:#020612;opacity:0"></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
