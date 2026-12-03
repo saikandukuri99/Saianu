@@ -5,7 +5,7 @@
 ## What was done
 - **Source:** `01_FINAL_picture_with_voice_and_music` (the GCC film built from Storyboard_detailed_v4).
 - **Background:** the same plexus network video as the EAI Pune v14 network-background cut, blended in the same way. It plays forward and then in reverse, so the loop has no jump.
-  - Opacity is **100% at the start, fading to 20%** between 0.5 s and 2.5 s, then holding at 20%.
+  - Opacity is **100% at the start, fading to 20%** between 0.5 s and 2.5 s, then holding at 20%. In the last 0.6 s it fades out together with the film's own fade to black.
   - The network shows **only in empty background**. All text, cards, panels, windows, icons, lines, the logo and the QR stay **100% opaque**, with their interiors filled, so no card or screen is see-through.
 - **Picture content:** unchanged. Scenes, timing, animation, colours and copy are all exactly as in the source.
 - **Audio:** copied bit-for-bit from the source. The voice-over (Steven and Olive), the modulation and emotion, the music and the levels are all identical.

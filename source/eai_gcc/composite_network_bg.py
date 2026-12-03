@@ -5,7 +5,7 @@ background is estimated per frame and the foreground is found from sharp differe
 - Foreground (text, cards, panels, icons, lines) stays 100% opaque. Card and panel interiors
   are filled, so no card is see-through.
 - The network video is screen-blended only into empty background, opacity 100% -> 20%
-  (ramp from 0.5 s to 2.5 s), the same treatment as the EAI Pune v14 network-background cut.
+  (ramp from 0.5 s to 2.5 s), fading out with the film's own fade to black at the end; the same treatment as the EAI Pune v14 network-background cut.
 Usage: comp_gcc.py REF BG PLATE_PNG START_FRAME NFRAMES OUT
 """
 import sys, subprocess, numpy as np, cv2
@@ -25,6 +25,7 @@ def reader(path, f0):
 def opacity(t):
     if t < 0.5: return 1.0
     if t < 2.5: return 1.0 - 0.8 * (t - 0.5) / 2.0
+    if t > 94.5: return 0.2 * max(0.0, 1.0 - (t - 94.5) / 0.6)   # follow the film's fade to black
     return 0.2
 
 def bgest(ff, fg):
