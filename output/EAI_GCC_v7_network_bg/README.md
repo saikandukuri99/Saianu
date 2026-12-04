@@ -33,3 +33,18 @@ Scripts are in `source/eai_gcc_v7/`:
   - The strength is held smoothly over time, so it never pulses. Normal frames are untouched. Script: `source/eai_gcc_v7/demosaic.py` and `build_clean2.py`.
 - **4K:** made from the lossless 1080p master with Lanczos upscaling and light CAS (contrast-adaptive) sharpening, encoded straight from the master in one pass.
   - It is an upscale: the supplied source is a compressed 1080p file. For true native 4K detail, re-run this process on a 4K master export.
+
+## v3 — quieter music, held end card
+
+- **Background music lowered by 8 dB; voice untouched.** No stems were available, so the
+  music spectrum is learned from the short gaps between words (Silero VAD) and removed from
+  the narration with a smoothed Wiener mask (`source/eai_gcc_v7/lower_music_vad.py`).
+  Between words the music is exactly -8 dB; voice-band level changes by under 0.4 dB.
+  Integrated loudness -16.1 → -16.5 LUFS.
+- **No fade to black / dissolve at the end.** The source's fade-out (frames 2947–2973) is
+  dropped. The finished end card (frame 2946) is held for ~10 s, so the QR code is on
+  screen from ~98 s to the end at 108.2 s. The network keeps moving at 20% behind it
+  (background extended with a smooth reverse play, no loop jump).
+- The audio ends naturally at ~98.5 s with the original music tail; the held card is silent.
+- Files: `Solix_EAI_GCC_v7_network_bg_1080p_v3.mp4` (in git). 4K v3 is delivered outside git
+  (GitHub LFS host is blocked from this environment).
