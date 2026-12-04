@@ -1,6 +1,8 @@
 # Solix Enterprise AI: GCC film v7 with the network background (1080p review cut)
 
-**File:** `Solix_EAI_GCC_v7_network_bg_1080p.mp4`, 1920x1080, 30 fps, 99.13 s (2974 frames), H.264 High at about 7 Mbps, AAC 192k
+**Files:**
+- `Solix_EAI_GCC_v7_network_bg_4K.mp4`: 3840x2160, 30 fps, 99.13 s (2974 frames), H.264 High 5.1 at about 23 Mbps, AAC 192k. Too large for this repo (GitHub 100 MB limit, and the LFS host is not reachable from this environment), so it is delivered as a file outside git.
+- `Solix_EAI_GCC_v7_network_bg_1080p_v2.mp4`: 1920x1080, the same cut at about 7 Mbps.
 
 ## What was done
 - **Source:** `01_FINAL_picture_with_voice_and_music-compressed-compressed.mp4` (v7, which matches Storyboard_detailed_v7, the cue sheet and the on-screen text doc).
@@ -24,3 +26,10 @@ Scripts are in `source/eai_gcc_v7/`:
 - `clean_source.py`: noise and deblock cleanup.
 - `comp_gcc.py`: the foreground mask, with a panel-colour rule for the Data Ask scenes from 36.7 s to 49 s.
 - `composite_network_bg_stable.py`: the two-pass mask-then-render step.
+
+## v2: stronger pixelation fix, and 4K
+- **Dissolves:** the dissolves between scenes still showed a coloured block mosaic: the fading scene, broken into 8x8 and 16x16 blocks by the source compression.
+  - Fix: on frames measured as blocky, and only in low-contrast areas (local range under about 24 grey levels, so never text, borders or icons), the mosaic is smoothed into a soft blur, the way a dissolve should look.
+  - The strength is held smoothly over time, so it never pulses. Normal frames are untouched. Script: `source/eai_gcc_v7/demosaic.py` and `build_clean2.py`.
+- **4K:** made from the lossless 1080p master with Lanczos upscaling and light CAS (contrast-adaptive) sharpening, encoded straight from the master in one pass.
+  - It is an upscale: the supplied source is a compressed 1080p file. For true native 4K detail, re-run this process on a 4K master export.
