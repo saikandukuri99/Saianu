@@ -3,7 +3,7 @@ set -e
 cd "$(dirname "$0")"
 for X in a; do
   mkdir -p out_$X
-  N=$(TAKE=$X python3 -c "from script4 import TOTAL,FPS;print(int(TOTAL*FPS))")
+  N=$(TAKE=$X python3 -c "from script5 import TOTAL,FPS;print(int(TOTAL*FPS))")
   Q=$(( (N+3)/4 ))
   for i in 0 1 2 3; do
     f0=$((i*Q)); f1=$(( (i+1)*Q )); [ $f1 -gt $N ] && f1=$N
