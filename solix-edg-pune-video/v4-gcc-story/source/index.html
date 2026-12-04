@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Solix EDG Pune GCC</title>
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-Regular.otf); font-weight: 400; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Medium.otf); font-weight: 500; }
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.otf); font-weight: 600; }
+@font-face { font-family: Inter; src: url(fonts/Inter-Bold.otf); font-weight: 700; }
+@font-face { font-family: Inter; src: url(fonts/Inter-ExtraBold.otf); font-weight: 800; }
+:root { --white:#f3f7fd; --muted:#8ea4cc; --dim:#5f7499; --red:#e62430; --red2:#ff4b55; --teal:#1fc6b8; --amber:#f5a524; --green:#2fd07c;
+  --blue:#4c86ff; --ice:#9fd4ff; --line:rgba(150,190,255,.16); }
+html, body { margin:0; width:1920px; height:1080px; overflow:hidden; font-family:Inter, sans-serif; color:var(--white); background:#040a1c; }
+#bg { position:absolute; inset:0; background:
+  radial-gradient(ellipse 70% 60% at 50% 0%, rgba(40,92,200,.35) 0%, rgba(40,92,200,0) 70%),
+  radial-gradient(ellipse 90% 90% at 50% 45%, #0c2556 0%, #081b42 45%, #05112d 78%, #030a1d 100%); }
+#cool { position:absolute; inset:0; opacity:0; background:
+  radial-gradient(ellipse 70% 60% at 50% 0%, rgba(90,110,150,.18) 0%, rgba(90,110,150,0) 70%),
+  radial-gradient(ellipse 90% 90% at 50% 45%, #18233d 0%, #111a30 45%, #0a1124 78%, #050914 100%); }
+.orb { position:absolute; border-radius:50%; }
+#o1 { width:1200px; height:1200px; left:-420px; top:-520px; background: radial-gradient(circle, rgba(76,134,255,.16), rgba(76,134,255,0) 62%); }
+#o2 { width:1100px; height:1100px; right:-380px; bottom:-560px; background: radial-gradient(circle, rgba(230,36,48,.11), rgba(230,36,48,0) 62%); }
+#o3 { width:900px; height:900px; left:520px; top:260px; background: radial-gradient(circle, rgba(31,198,184,.07), rgba(31,198,184,0) 62%); }
+#vig { position:absolute; inset:0; background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,3,12,.55) 100%); }
+#sweep { position:absolute; top:-200px; bottom:-200px; width:900px; left:0; opacity:0;
+  background: linear-gradient(90deg, rgba(120,180,255,0) 0%, rgba(140,195,255,.22) 50%, rgba(120,180,255,0) 100%); transform: skewX(-12deg); }
+#stage { position:absolute; inset:0; }
+.set { position:absolute; inset:0; opacity:0; transform-origin:50% 50%; }
+.cam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+.abs { position:absolute; }
+.panel { position:absolute; box-sizing:border-box; border-radius:22px;
+  background: linear-gradient(180deg, rgba(34,66,134,.96) 0%, rgba(18,38,84,.97) 100%);
+  border:1.5px solid rgba(150,190,255,.20);
+  box-shadow: 0 40px 80px rgba(0,4,20,.5), 0 8px 20px rgba(0,4,20,.35), inset 0 1.5px 0 rgba(255,255,255,.10); }
+.panel.dark { background: linear-gradient(180deg, rgba(20,40,84,.96) 0%, rgba(12,26,60,.97) 100%); }
+.panel.grey { background: linear-gradient(180deg, rgba(48,60,84,.96) 0%, rgba(32,42,62,.97) 100%); border-color: rgba(170,185,215,.16); }
+.row { display:flex; align-items:center; }
+.col { display:flex; flex-direction:column; }
+.center { display:flex; align-items:center; justify-content:center; }
+.lbl { font-size:19px; letter-spacing:3px; font-weight:700; color:var(--muted); text-transform:uppercase; }
+.sub { color:var(--muted); font-weight:500; }
+.chip { border-radius:999px; padding:12px 26px; font-weight:600; font-size:26px; white-space:nowrap; box-sizing:border-box;
+  background:rgba(40,76,150,.9); border:1.5px solid rgba(150,190,255,.28); box-shadow:0 14px 30px rgba(0,4,20,.4); }
+.badge { border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; }
+.sq { border-radius:16px; display:flex; align-items:center; justify-content:center; flex:none; }
+.stamp { position:absolute; padding:14px 26px; border:5px solid #ff3d48; border-radius:12px; color:#ff6870; font-weight:800; font-size:34px;
+  letter-spacing:.5px; background:rgba(70,6,16,.92); white-space:nowrap; opacity:0; box-shadow:0 0 50px rgba(230,36,48,.35), 0 20px 40px rgba(0,0,0,.45); }
+.super { position:absolute; left:0; right:0; text-align:center; font-weight:700; font-size:50px; letter-spacing:-.5px; opacity:0; text-shadow:0 8px 30px rgba(0,0,0,.5); }
+.mono { font-variant-numeric: tabular-nums; }
+svg { overflow:visible; }
+.sheen { position:absolute; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none; }
+.sheen::after { content:''; position:absolute; top:-20%; bottom:-20%; width:40%; left:var(--sx,-60%);
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.10), rgba(255,255,255,0)); transform:skewX(-18deg); }
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="cool"></div>
+<div id="o1" class="orb"></div><div id="o2" class="orb"></div><div id="o3" class="orb"></div>
+<div id="sweep"></div>
+<div id="stage"></div>
+<div id="vig"></div>
+<div id="fade" style="position:absolute;inset:0;background:#020612;opacity:0"></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

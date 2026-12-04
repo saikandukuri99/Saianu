@@ -1,0 +1,45 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter SemiBold,38,&H00FFFFFF,&H00FFFFFF,&H50140A04,&H50140A04,0,0,0,0,100,100,0,0,3,14,0,2,80,80,58,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:02.90,Cap,,0,0,0,,{\fad(80,60)}Solix Enterprise Data Governance.
+Dialogue: 0,0:00:03.46,0:00:04.53,Cap,,0,0,0,,{\fad(80,60)}Monday morning.
+Dialogue: 0,0:00:04.60,0:00:06.76,Cap,,0,0,0,,{\fad(80,60)}Headquarters asks a simple question.
+Dialogue: 0,0:00:07.23,0:00:09.46,Cap,,0,0,0,,{\fad(80,60)}The old ERP says one number.
+Dialogue: 0,0:00:09.48,0:00:11.15,Cap,,0,0,0,,{\fad(80,60)}The CRM says another.
+Dialogue: 0,0:00:11.17,0:00:13.04,Cap,,0,0,0,,{\fad(80,60)}The data warehouse says a third.
+Dialogue: 0,0:00:13.52,0:00:15.22,Cap,,0,0,0,,{\fad(80,60)}Nobody knows which is right.
+Dialogue: 0,0:00:15.33,0:00:17.48,Cap,,0,0,0,,{\fad(80,60)}There's no one answer, no owner, and no
+Dialogue: 0,0:00:17.50,0:00:19.93,Cap,,0,0,0,,{\fad(80,60)}way to tell where the answer came from.
+Dialogue: 0,0:00:20.67,0:00:22.81,Cap,,0,0,0,,{\fad(80,60)}Meanwhile, AI reads all three systems
+Dialogue: 0,0:00:22.83,0:00:24.60,Cap,,0,0,0,,{\fad(80,60)}and gives a fourth number.
+Dialogue: 0,0:00:24.98,0:00:26.63,Cap,,0,0,0,,{\fad(80,60)}A good answer isn't enough.
+Dialogue: 0,0:00:26.70,0:00:28.70,Cap,,0,0,0,,{\fad(80,60)}You have to prove where it came from,
+Dialogue: 0,0:00:28.72,0:00:31.49,Cap,,0,0,0,,{\fad(80,60)}which rules applied, and who stands behind it.
+Dialogue: 0,0:00:32.41,0:00:35.36,Cap,,0,0,0,,{\fad(80,60)}Now picture that Monday with Solix EDG.
+Dialogue: 0,0:00:35.74,0:00:40.60,Cap,,0,0,0,,{\fad(80,60)}Solix EDG delivers governed context for enterprise AI: context
+Dialogue: 0,0:00:40.62,0:00:43.62,Cap,,0,0,0,,{\fad(80,60)}your people and your AI can rely on,
+Dialogue: 0,0:00:43.64,0:00:46.19,Cap,,0,0,0,,{\fad(80,60)}because it passes five checks: consistent,
+Dialogue: 0,0:00:46.21,0:00:49.34,Cap,,0,0,0,,{\fad(80,60)}traceable, reliable, compliant and accountable.
+Dialogue: 0,0:00:49.63,0:00:51.62,Cap,,0,0,0,,{\fad(80,60)}EDG governs your data where it
+Dialogue: 0,0:00:51.64,0:00:54.10,Cap,,0,0,0,,{\fad(80,60)}already lives. Nothing is copied.
+Dialogue: 0,0:00:54.21,0:00:56.93,Cap,,0,0,0,,{\fad(80,60)}It connects to more than fifteen platforms,
+Dialogue: 0,0:00:56.95,0:01:00.51,Cap,,0,0,0,,{\fad(80,60)}including Databricks, Snowflake, Microsoft and more.
+Dialogue: 0,0:01:00.80,0:01:02.91,Cap,,0,0,0,,{\fad(80,60)}Policy enforcement is built in.
+Dialogue: 0,0:01:02.93,0:01:05.79,Cap,,0,0,0,,{\fad(80,60)}Data is kept as long as the rules require,
+Dialogue: 0,0:01:05.81,0:01:09.71,Cap,,0,0,0,,{\fad(80,60)}frozen under legal hold, and disposed of on schedule.
+Dialogue: 0,0:01:09.91,0:01:12.08,Cap,,0,0,0,,{\fad(80,60)}Every action is on the audit trail.
+Dialogue: 0,0:01:12.28,0:01:15.48,Cap,,0,0,0,,{\fad(80,60)}So the next time headquarters asks, there's one answer,
+Dialogue: 0,0:01:15.50,0:01:18.04,Cap,,0,0,0,,{\fad(80,60)}a named owner, and the proof behind it.
+Dialogue: 0,0:01:18.69,0:01:21.03,Cap,,0,0,0,,{\fad(80,60)}For two decades, Solix has governed
+Dialogue: 0,0:01:21.05,0:01:23.87,Cap,,0,0,0,,{\fad(80,60)}the records of Fortune 2000 companies.
+Dialogue: 0,0:01:23.94,0:01:26.69,Cap,,0,0,0,,{\fad(80,60)}Now we govern the context behind your AI.
+Dialogue: 0,0:01:26.85,0:01:31.06,Cap,,0,0,0,,{\fad(80,60)}Solix EDG: governed context for enterprise AI.

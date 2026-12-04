@@ -1,0 +1,132 @@
+1
+00:00:00,500 --> 00:00:02,896
+Solix Enterprise Data Governance.
+
+2
+00:00:03,456 --> 00:00:04,532
+Monday morning.
+
+3
+00:00:04,597 --> 00:00:06,756
+Headquarters asks a simple question.
+
+4
+00:00:07,226 --> 00:00:09,458
+The old ERP says one number.
+
+5
+00:00:09,478 --> 00:00:11,148
+The CRM says another.
+
+6
+00:00:11,168 --> 00:00:13,045
+The data warehouse says a third.
+
+7
+00:00:13,515 --> 00:00:15,216
+Nobody knows which is right.
+
+8
+00:00:15,326 --> 00:00:17,484
+There's no one answer, no owner, and no
+
+9
+00:00:17,504 --> 00:00:19,931
+way to tell where the answer came from.
+
+10
+00:00:20,671 --> 00:00:22,811
+Meanwhile, AI reads all three systems
+
+11
+00:00:22,831 --> 00:00:24,598
+and gives a fourth number.
+
+12
+00:00:24,978 --> 00:00:26,631
+A good answer isn't enough.
+
+13
+00:00:26,696 --> 00:00:28,703
+You have to prove where it came from,
+
+14
+00:00:28,723 --> 00:00:31,494
+which rules applied, and who stands behind it.
+
+15
+00:00:32,414 --> 00:00:35,360
+Now picture that Monday with Solix EDG.
+
+16
+00:00:35,740 --> 00:00:40,602
+Solix EDG delivers governed context for enterprise AI: context
+
+17
+00:00:40,622 --> 00:00:43,616
+your people and your AI can rely on,
+
+18
+00:00:43,636 --> 00:00:46,188
+because it passes five checks: consistent,
+
+19
+00:00:46,208 --> 00:00:49,337
+traceable, reliable, compliant and accountable.
+
+20
+00:00:49,627 --> 00:00:51,617
+EDG governs your data where it
+
+21
+00:00:51,637 --> 00:00:54,097
+already lives. Nothing is copied.
+
+22
+00:00:54,207 --> 00:00:56,927
+It connects to more than fifteen platforms,
+
+23
+00:00:56,947 --> 00:01:00,511
+including Databricks, Snowflake, Microsoft and more.
+
+24
+00:01:00,801 --> 00:01:02,907
+Policy enforcement is built in.
+
+25
+00:01:02,927 --> 00:01:05,794
+Data is kept as long as the rules require,
+
+26
+00:01:05,814 --> 00:01:09,706
+frozen under legal hold, and disposed of on schedule.
+
+27
+00:01:09,906 --> 00:01:12,079
+Every action is on the audit trail.
+
+28
+00:01:12,279 --> 00:01:15,485
+So the next time headquarters asks, there's one answer,
+
+29
+00:01:15,505 --> 00:01:18,042
+a named owner, and the proof behind it.
+
+30
+00:01:18,692 --> 00:01:21,035
+For two decades, Solix has governed
+
+31
+00:01:21,055 --> 00:01:23,870
+the records of Fortune 2000 companies.
+
+32
+00:01:23,935 --> 00:01:26,691
+Now we govern the context behind your AI.
+
+33
+00:01:26,846 --> 00:01:31,059
+Solix EDG: governed context for enterprise AI.
+

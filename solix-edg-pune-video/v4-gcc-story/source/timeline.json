@@ -1,0 +1,189 @@
+{
+ "total": 92.609,
+ "lines": [
+  {
+   "id": "title",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "Solix Enterprise Data Governance.",
+   "start": 0.5,
+   "end": 2.646
+  },
+  {
+   "id": "monday",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "Monday morning.",
+   "start": 3.456,
+   "end": 4.282
+  },
+  {
+   "id": "asks",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "Headquarters asks a simple question.",
+   "start": 4.597,
+   "end": 6.506
+  },
+  {
+   "id": "erp",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "The old ERP says one number.",
+   "start": 7.226,
+   "end": 9.208
+  },
+  {
+   "id": "crm",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "The CRM says another.",
+   "start": 9.478,
+   "end": 10.898
+  },
+  {
+   "id": "dw",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "The data warehouse says a third.",
+   "start": 11.168,
+   "end": 12.795
+  },
+  {
+   "id": "nobody",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "Nobody knows which is right.",
+   "start": 13.515,
+   "end": 14.966
+  },
+  {
+   "id": "noone",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "There's no one answer, no owner, and no way to tell where the answer came from.",
+   "start": 15.326,
+   "end": 19.681
+  },
+  {
+   "id": "ai",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "Meanwhile, AI reads all three systems and gives a fourth number.",
+   "start": 20.671,
+   "end": 24.348
+  },
+  {
+   "id": "good",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "A good answer isn't enough.",
+   "start": 24.978,
+   "end": 26.381
+  },
+  {
+   "id": "prove",
+   "speaker": "F",
+   "emotion": "problem",
+   "text": "You have to prove where it came from, which rules applied, and who stands behind it.",
+   "start": 26.696,
+   "end": 31.244
+  },
+  {
+   "id": "turn",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "Now picture that Monday with Solix EDG.",
+   "start": 32.414,
+   "end": 35.11
+  },
+  {
+   "id": "gov",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "Solix EDG delivers governed context for enterprise AI: context your people and your AI can rely on,",
+   "start": 35.74,
+   "end": 43.456
+  },
+  {
+   "id": "checks",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "because it passes five checks: consistent, traceable, reliable, compliant and accountable.",
+   "start": 43.636,
+   "end": 49.087
+  },
+  {
+   "id": "place",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "EDG governs your data where it already lives. Nothing is copied.",
+   "start": 49.627,
+   "end": 53.847
+  },
+  {
+   "id": "connect",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "It connects to more than fifteen platforms, including Databricks, Snowflake, Microsoft and more.",
+   "start": 54.207,
+   "end": 60.261
+  },
+  {
+   "id": "policy",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "Policy enforcement is built in.",
+   "start": 60.801,
+   "end": 62.657
+  },
+  {
+   "id": "retain",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "Data is kept as long as the rules require, frozen under legal hold, and disposed of on schedule.",
+   "start": 62.927,
+   "end": 69.456
+  },
+  {
+   "id": "audit",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "Every action is on the audit trail.",
+   "start": 69.906,
+   "end": 71.829
+  },
+  {
+   "id": "resolve",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "So the next time headquarters asks, there's one answer, a named owner, and the proof behind it.",
+   "start": 72.279,
+   "end": 77.792
+  },
+  {
+   "id": "decades",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "For two decades, Solix has governed the records of Fortune 2000 companies.",
+   "start": 78.692,
+   "end": 83.62
+  },
+  {
+   "id": "now",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "Now we govern the context behind your AI.",
+   "start": 83.935,
+   "end": 86.441
+  },
+  {
+   "id": "tag",
+   "speaker": "M",
+   "emotion": "solution",
+   "text": "Solix EDG: governed context for enterprise AI.",
+   "start": 86.846,
+   "end": 90.809
+  }
+ ]
+}
