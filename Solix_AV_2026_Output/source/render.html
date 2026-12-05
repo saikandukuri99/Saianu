@@ -64,6 +64,7 @@ function icon(name,x,y,s,col){
     case 'graph':const P=[[-12,-10],[10,-12],[0,4],[-14,12],[14,12]];[[0,2],[1,2],[2,3],[2,4],[0,1]].forEach(([a,b])=>{ctx.moveTo(...P[a]);ctx.lineTo(...P[b]);});ctx.stroke();ctx.beginPath();P.forEach(p=>{ctx.moveTo(p[0]+4,p[1]);ctx.arc(p[0],p[1],4,0,7);});ctx.fill();break;
     case 'wh':ctx.moveTo(-17,-2);ctx.lineTo(0,-15);ctx.lineTo(17,-2);ctx.lineTo(17,16);ctx.lineTo(-17,16);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.rect(-8,4,16,12);ctx.moveTo(-8,10);ctx.lineTo(8,10);ctx.stroke();break;
     case 'agent':rr(-14,-10,28,24,6);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(0,-17);ctx.stroke();ctx.beginPath();ctx.arc(0,-18,2.5,0,7);ctx.moveTo(-3,2);ctx.arc(-6,2,3,0,7);ctx.moveTo(9,2);ctx.arc(6,2,3,0,7);ctx.fill();break;
+    case 'archive':rr(-17,-15,34,9,2);ctx.stroke();ctx.beginPath();rr(-14,-6,28,21,2);ctx.stroke();ctx.beginPath();ctx.moveTo(-5,1);ctx.lineTo(5,1);ctx.stroke();break;
     case 'heart':ctx.moveTo(0,15);ctx.bezierCurveTo(-20,0,-14,-18,0,-7);ctx.bezierCurveTo(14,-18,20,0,0,15);ctx.stroke();break;
     case 'flask':ctx.moveTo(-5,-17);ctx.lineTo(-5,-5);ctx.lineTo(-15,15);ctx.lineTo(15,15);ctx.lineTo(5,-5);ctx.lineTo(5,-17);ctx.moveTo(-8,-17);ctx.lineTo(8,-17);ctx.stroke();break;
     case 'cap':ctx.moveTo(-19,-4);ctx.lineTo(0,-13);ctx.lineTo(19,-4);ctx.lineTo(0,5);ctx.closePath();ctx.stroke();ctx.beginPath();ctx.moveTo(-11,0);ctx.lineTo(-11,10);ctx.quadraticCurveTo(0,17,11,10);ctx.lineTo(11,0);ctx.stroke();break;
@@ -219,7 +220,7 @@ function S2(t){ // data fabric
     const sk=E(t,25.3,.6);txt('Structured · Unstructured',0,64,{size:16,weight:500,color:GRAY,align:'center',alpha:sk,shadow:false});txt('Current · Historical',0,86,{size:16,weight:500,color:GRAY,align:'center',alpha:sk,shadow:false});
     ctx.restore();}
   // capability chips
-  const chips=[[28.25,'Solix Common Data Platform (CDP)','graph'],[29.3,'Solix Enterprise Data Governance (EDG)','shield'],[30.3,'Solix Enterprise Content Services (ECS)','doc']];
+  const chips=[[28.25,'Solix Enterprise Archiving','archive'],[29.3,'Solix Enterprise Data Governance (EDG)','shield'],[30.3,'Solix Enterprise Content Services (ECS)','doc']];
   const cw=chips.map(c=>tw(c[1],21,700)+84),tot=cw.reduce((a,b)=>a+b,0)+2*24;let cx=960-tot/2;
   chips.forEach(([t0,s,ic],i)=>{const k=E(t,t0,.5);const w=cw[i];if(k>0){const flash=Math.max(0,1-(t-t0)/1.2);
     ctx.save();ctx.globalAlpha*=k;ctx.translate(0,(1-k)*20);rr(cx,808,w,56,28);ctx.fillStyle=`rgba(${Math.round(lerp(10,227,flash))},${Math.round(lerp(16,32,flash))},${Math.round(lerp(34,42,flash))},0.8)`;ctx.shadowColor=RED;ctx.shadowBlur=20*flash+6;ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle=RED;ctx.stroke();
