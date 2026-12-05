@@ -48,3 +48,18 @@ Scripts are in `source/eai_gcc_v7/`:
 - The audio ends naturally at ~98.5 s with the original music tail; the held card is silent.
 - Files: `Solix_EAI_GCC_v7_network_bg_1080p_v3.mp4` (in git). 4K v3 is delivered outside git
   (GitHub LFS host is blocked from this environment).
+
+## v4 — review notes (Steve)
+
+- **~1:03–1:05 "Enterprise AI" was tiny.** Frames 1900–1967 are now a solo banner. INTRODUCING and
+  the Solix lockup sit centred, and a large **ENTERPRISE AI** ("AI" in the headline blue) wipes in on
+  the spoken word "Enterprise" (64.5 s). At 65.6 s, after "AI", the film cuts to the details: the
+  headline and four product cards, as before.
+- **~1:18–1:27 "Built once" scene was too text dense.** Every description line was removed from the
+  blocks: the Data Ask / AI Warehouse / AI Agent Studio cards, the Data Sense sentence and
+  sub-blocks, and the five "your data" tiles. Each title is re-centred in its block. The scene's slow
+  camera push-in is tracked (zoom model, under 1 px error), so the edits follow the motion.
+  (`source/eai_gcc_v7/edit_scenes.py`).
+- Everything else matches v3: quieter music, end card held about 10 s, no fade to black.
+- `review_changes_v4.jpg`: stills of both changed scenes.
+- Files: `Solix_EAI_GCC_v7_network_bg_1080p_v4.mp4` (in git); the 4K v4 is delivered outside git.
