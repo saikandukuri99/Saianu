@@ -86,10 +86,10 @@ def build_plate(fr):
     P[84:326, 600:1310] = bg_fill(P, 600, 1310, 84, 326, pad=6)   # INTRODUCING + lockup + ENTERPRISE AI
     return P
 
-def build_text():
+def build_text(size=90, tr=0.14, face='InterDisplay-ExtraBold.otf'):
     sc = 2
-    font = ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf', 90 * sc)
-    track = int(0.14 * 90 * sc)
+    font = ImageFont.truetype('/usr/share/fonts/opentype/inter/' + face, int(size * sc))
+    track = int(tr * size * sc)
     parts = [('ENTERPRISE', (244, 246, 250)), (' ', None), ('AI', (135, 199, 252))]
     chars = []
     for word, col in parts:
@@ -106,8 +106,8 @@ def build_text():
         x += w + track
     img = img.resize((img.width // sc, img.height // sc), Image.LANCZOS)
     a = np.array(img).astype(np.float32)
-    ys = np.where(a[..., 3].max(1) > 0)[0]
-    return a[ys.min():ys.max() + 1]          # tight vertically
+    ys = np.where(a[..., 3].max(1) > 0)[0]; xs = np.where(a[..., 3].max(0) > 0)[0]
+    return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]   # tight crop
 
 def ease(x):
     x = min(max(x, 0.0), 1.0)
@@ -137,9 +137,46 @@ def scene10(fr, f):
         out[y0:y0 + th, x0:x0 + tw] = reg * (1 - a) + rgb * a
     return out
 
+# ---------------------------------------------------------------- scene 10 details (1:05.6-1:10.7)
+# The small letter-spaced "ENTERPRISE AI" under the lockup is replaced by a bold version that spans
+# the logo width (red circle to the X of SOLIX). Slow camera push tracked against frame 2000.
+D0, D1 = 1968, 2129
+_g = np.load('G10.npy')
+FIT = [np.polyfit(_g[:, 0], _g[:, i], 1) for i in (2, 3, 4)]
+LOGO_X0, LOGO_X1, ENT_TOP = 650, 1228, 281
+small_txt = None
+
+def fit_small():
+    lo, hi = 30.0, 90.0
+    for _ in range(18):
+        mid = (lo + hi) / 2
+        if build_text(mid, 0.34, 'InterDisplay-Bold.otf').shape[1] > LOGO_X1 - LOGO_X0: hi = mid
+        else: lo = mid
+    return build_text(lo, 0.34, 'InterDisplay-Bold.otf')
+
+def scene10_details(fr, f):
+    s, tx, ty = (np.polyval(p, f) for p in FIT)
+    G = np.array([[s, 0, tx], [0, s, ty]])
+    Fr = cv2.warpAffine(fr, G, (W, H), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP,
+                        borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    E = Fr.copy()
+    fill(E, 770, 1125, 283, 316)
+    t = small_txt; th, tw = t.shape[:2]
+    x0 = (LOGO_X0 + LOGO_X1 - tw) // 2
+    top = (258 + 340 - th) // 2 + 1
+    rgb, a = t[..., :3][..., ::-1], t[..., 3:] / 255.0
+    E[top:top + th, x0:x0 + tw] = E[top:top + th, x0:x0 + tw] * (1 - a) + rgb * a
+    D = (np.abs(E - Fr).max(2) > 1.0).astype(np.float32)
+    D = cv2.GaussianBlur(cv2.dilate(D, np.ones((5, 5), np.uint8)), (0, 0), 1.2)
+    Ef = cv2.warpAffine(E, G, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    Mf = cv2.warpAffine(D, G, (W, H), flags=cv2.INTER_LINEAR)[..., None]
+    return fr * (1 - Mf) + Ef * Mf
+
 # ---------------------------------------------------------------- run
 plate = build_plate(cv2.imread('rev/f1930.png'))
 txt_layer = build_text()
+small_txt = fit_small()
+print('small text', small_txt.shape)
 if IN == 'test':
     import glob
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', 'seg.mkv', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'],
@@ -149,7 +186,7 @@ if IN == 'test':
     while f <= max(want):
         a = dec.stdout.read(FS); fr = np.frombuffer(a, np.uint8).reshape(H, W, 3)
         if f in want:
-            o = scene10(fr, f) if B0 <= f <= B1 else scene12(fr.astype(np.float32), f)
+            o = scene10(fr, f) if B0 <= f <= B1 else (scene10_details(fr.astype(np.float32), f) if D0 <= f <= D1 else scene12(fr.astype(np.float32), f))
             cv2.imwrite(f'rev/e{f}.png', np.clip(o + 0.5, 0, 255).astype(np.uint8))
             cv2.imwrite(f'rev/o{f}.png', fr)
         f += 1
@@ -167,6 +204,8 @@ while True:
         if plate is None:
             raise SystemExit('plate missing')
         o = scene10(fr, f)
+    elif D0 <= f <= D1:
+        o = scene10_details(fr.astype(np.float32), f)
     elif S12[0] <= f <= S12[1]:
         o = scene12(fr.astype(np.float32), f)
     else:

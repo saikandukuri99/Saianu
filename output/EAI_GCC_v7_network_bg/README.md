@@ -63,3 +63,11 @@ Scripts are in `source/eai_gcc_v7/`:
 - Everything else matches v3: quieter music, end card held about 10 s, no fade to black.
 - `review_changes_v4.jpg`: stills of both changed scenes.
 - Files: `Solix_EAI_GCC_v7_network_bg_1080p_v4.mp4` (in git); the 4K v4 is delivered outside git.
+
+## v5 — bold "ENTERPRISE AI" under the logo (1:05.6–1:10.7)
+
+- The small letter-spaced "ENTERPRISE AI" under the Solix lockup is replaced by a bold version
+  ("AI" in the headline blue). It spans the logo width (red circle to the X of SOLIX) and sits
+  centred between the tagline and the headline. It follows the scene's slow camera push.
+- Only frames 1968–2129 differ from v4; every other frame is identical.
+- Files: `Solix_EAI_GCC_v7_network_bg_1080p_v5.mp4` (in git); the 4K v5 is delivered outside git.
