@@ -9,7 +9,7 @@ const IMG={};ctx.imageSmoothingQuality='high';
 function load(n,src){return new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.src=src;});}
 async function init(){
   const L=[load('logo','img/solix_logo.png')];
-  for(let k=0;k<72;k++)L.push(load('c'+k,`img/cust_${String(k).padStart(2,'0')}.png`));
+  for(let k=0;k<55;k++)L.push(load('p'+k,`img/partner_${String(k).padStart(2,'0')}.png`));
   for(let k=0;k<4;k++)L.push(load('a'+k,`img/analyst_${k}.png`));
   for(const n of ['end_logo','end_title','end_sub','end_tag','end_pills','end_lock','end_url'])L.push(load(n,`img/${n}.png`));
   await Promise.all(L);
@@ -84,7 +84,7 @@ function boltCircle(x,y,r,a=1){ // crop circle part of keyed logo
   const sw=258,sh=265; ctx.drawImage(L,0,0,sw,sh,x-r*sw/245,y-r*sh/245,2*r*sw/245,2*r*sh/245);ctx.restore();
 }
 // ---------- chrome (video-2 format: logo, section pill, nav) ----------
-const SECT=[[4.3,21.8,'FOUNDATION','Our Foundation'],[21.8,33.5,'DATA FABRIC','Solix Enterprise Data Fabric'],[33.5,59.8,'IA FOR AI','IA for AI'],[59.8,80.9,'EAI SOLUTIONS','Enterprise AI Solutions'],[80.9,88.1,'CUSTOMERS','Global Customers'],[88.1,96.2,'RECOGNITION','Industry Recognition']];
+const SECT=[[4.3,21.8,'FOUNDATION','Our Foundation'],[21.8,33.5,'DATA FABRIC','Solix Enterprise Data Fabric'],[33.5,59.8,'IA FOR AI','IA for AI'],[59.8,80.9,'EAI SOLUTIONS','Enterprise AI Solutions'],[80.9,88.1,'CUSTOMERS','Industry Leaders'],[88.1,96.2,'RECOGNITION','Industry Recognition']];
 function chrome(t){
   const a=env(t,4.3,96.3,.7,.6); if(a<=0)return;
   ctx.save();ctx.globalAlpha=a;
@@ -296,18 +296,18 @@ function S4(t){ // EAI solutions
     ctx.restore();}
   ctx.restore();
 }
-function S5(t){ // customers
+function S5(t){ // industry leaders / partners
   const a=env(t,80.9,88.2,.5,.6);if(a<=0)return;ctx.save();ctx.globalAlpha=a;
-  heading(t,81.0,88.2,'05  ·  TRUSTED BY GLOBAL ENTERPRISES',[['TRUSTED BY ',WHITE],['LEADING ENTERPRISES',RED]]);
-  const x0=115,y0=360,sx=142,sy=86,tw0=128,th=70;
-  // HLS outline + tag
-  const ok=E(t,81.7,.7);if(ok>0){ctx.save();ctx.globalAlpha*=ok;rr(x0-10,y0-10,(12*sx-14+20),th+20,16);ctx.lineWidth=3;ctx.strokeStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=24;ctx.setLineDash([2400*ok,4000]);ctx.stroke();ctx.restore();
-    const lab='HEALTHCARE & LIFE SCIENCES';const pw=tw(lab,18,800,3)+36;ctx.save();ctx.globalAlpha*=ok;rr(x0+12*sx-14+10-pw,y0-54,pw,36,18);ctx.fillStyle=RED;ctx.fill();txt(lab,x0+12*sx-14+10-pw/2,y0-30,{size:18,weight:800,ls:3,align:'center',shadow:false});ctx.restore();}
-  for(let r=0;r<6;r++)for(let c=0;c<12;c++){const k=r*12+c;const t0=r===0?81.3+c*.05:83.5+(r-1)*.22+c*.035;const p=clamp((t-t0)/.45);if(p<=0)continue;const s=.6+.4*eback(p);
+  heading(t,81.0,88.2,'05  ·  GLOBAL TECHNOLOGY & ALLIANCE PARTNERS',[['TRUSTED BY ',WHITE],['INDUSTRY LEADERS',RED]]);
+  const NC=11,NR=5,tw0=142,th=80,sx=154,sy=94,x0=Math.round(960-(NC*sx-(sx-tw0))/2),y0=350;
+  const ok=E(t,81.8,.7);if(ok>0){ctx.save();ctx.globalAlpha*=ok;rr(x0-10,y0-10,(NC*sx-(sx-tw0)+20),th+20,16);ctx.lineWidth=3;ctx.strokeStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=24;ctx.setLineDash([2400*ok,4000]);ctx.stroke();ctx.restore();
+    const lab='STRATEGIC ALLIANCES';const pw=tw(lab,18,800,3)+36;ctx.save();ctx.globalAlpha*=ok;rr(x0+NC*sx-(sx-tw0)+10-pw,y0-54,pw,36,18);ctx.fillStyle=RED;ctx.fill();txt(lab,x0+NC*sx-(sx-tw0)+10-pw/2,y0-30,{size:18,weight:800,ls:3,color:WHITE,align:'center'});ctx.restore();}
+  for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const k=r*NC+c;const t0=r===0?81.3+c*.05:83.4+(r-1)*.3+c*.04;const p=clamp((t-t0)/.45);if(p<=0)continue;const s=.6+.4*eback(p);
     const x=x0+c*sx,y=y0+r*sy;ctx.save();ctx.globalAlpha*=clamp(p*1.6);ctx.translate(x+tw0/2,y+th/2);ctx.scale(s,s);ctx.translate(-tw0/2,-th/2);
     rr(0,0,tw0,th,10);ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,0.4)';ctx.shadowBlur=14;ctx.shadowOffsetY=4;ctx.fill();ctx.shadowColor='transparent';
-    ctx.drawImage(IMG['c'+k],7,6,tw0-14,th-12);ctx.restore();}
-  const fk=E(t,85.0,.8);rich([['HEALTHCARE  ·  LIFE SCIENCES  ·  FINANCE  ·  MANUFACTURING',GRAY]],960,935,{size:22,weight:700,ls:4,align:'center',alpha:fk});
+    const I=IMG['p'+k],bw=tw0-22,bh=th-20,f=Math.min(bw/I.width,bh/I.height),w=I.width*f,h=I.height*f;
+    ctx.imageSmoothingQuality='high';ctx.drawImage(I,(tw0-w)/2,(th-h)/2,w,h);ctx.restore();}
+  const fk=E(t,85.0,.8);rich([['CLOUD  ·  PLATFORM  ·  TECHNOLOGY  ·  SYSTEMS INTEGRATION PARTNERS',GRAY]],960,935,{size:22,weight:700,ls:4,align:'center',alpha:fk});
   ctx.restore();
 }
 function S6(t){ // recognition
