@@ -1,0 +1,3 @@
+# Large ProRes alpha masters (>100MB, exceed GitHub limit)
+*.mov
+parts/
