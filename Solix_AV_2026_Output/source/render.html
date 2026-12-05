@@ -83,7 +83,7 @@ function boltCircle(x,y,r,a=1){ // crop circle part of keyed logo
   const sw=258,sh=265; ctx.drawImage(L,0,0,sw,sh,x-r*sw/245,y-r*sh/245,2*r*sw/245,2*r*sh/245);ctx.restore();
 }
 // ---------- chrome (video-2 format: logo, section pill, nav) ----------
-const SECT=[[4.3,21.8,'FOUNDATION','Our Foundation'],[21.8,33.5,'DATA FABRIC','Enterprise Data Fabric'],[33.5,59.8,'IA FOR AI','IA for AI'],[59.8,80.9,'EAI SOLUTIONS','Enterprise AI Solutions'],[80.9,88.1,'CUSTOMERS','Global Customers'],[88.1,96.2,'RECOGNITION','Industry Recognition']];
+const SECT=[[4.3,21.8,'FOUNDATION','Our Foundation'],[21.8,33.5,'DATA FABRIC','Solix Enterprise Data Fabric'],[33.5,59.8,'IA FOR AI','IA for AI'],[59.8,80.9,'EAI SOLUTIONS','Enterprise AI Solutions'],[80.9,88.1,'CUSTOMERS','Global Customers'],[88.1,96.2,'RECOGNITION','Industry Recognition']];
 function chrome(t){
   const a=env(t,4.3,96.3,.7,.6); if(a<=0)return;
   ctx.save();ctx.globalAlpha=a;
@@ -94,14 +94,6 @@ function chrome(t){
     const lab=s[3];const pw=tw(lab,22,600)+48;ctx.save();ctx.globalAlpha*=pa;
     rr(W-64-pw,44,pw,44,22);ctx.fillStyle='rgba(8,12,28,0.5)';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(255,255,255,0.55)';ctx.stroke();
     txt(lab,W-64-pw/2,74,{size:22,weight:600,align:'center',shadow:false});ctx.restore();}
-  // bottom nav
-  const n=SECT.length,x0=110,x1=W-110,step=(x1-x0)/n;
-  for(let i=0;i<n;i++){const cx=x0+step*(i+.5);const act=env(t,SECT[i][0],SECT[i][1],.35,.35);
-    txt(SECT[i][2],cx,1022,{size:19,weight:700,ls:2.5,align:'center',color:WHITE,alpha:.38+.62*act,shadow:false});
-    if(act>0){ctx.save();ctx.globalAlpha*=act;const bw=tw(SECT[i][2],19,700,2.5)*act;ctx.fillStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=12;ctx.fillRect(cx-bw/2,1036,bw,3);ctx.restore();}}
-  // progress line
-  ctx.fillStyle='rgba(255,255,255,0.10)';ctx.fillRect(x0,1060,x1-x0,2);
-  ctx.fillStyle=RED;ctx.fillRect(x0,1060,(x1-x0)*clamp((t-4.3)/(96.2-4.3)),2);
   ctx.restore();
 }
 // section heading (left aligned, video-1 style)
@@ -199,7 +191,7 @@ function S1(t){ // Our foundation
 }
 function S2(t){ // data fabric
   const a=env(t,21.8,33.7,.5,.6);if(a<=0)return; ctx.save();ctx.globalAlpha=a;
-  heading(t,21.9,33.7,'02  ·  ENTERPRISE DATA FABRIC',[['ONE GOVERNED PLATFORM FOR ',WHITE],['ALL',RED],[' YOUR ENTERPRISE DATA',WHITE]],{size:52});
+  heading(t,21.9,33.7,'02  ·  SOLIX ENTERPRISE DATA FABRIC',[['ONE GOVERNED PLATFORM FOR ',WHITE],['ALL',RED],[' YOUR ENTERPRISE DATA',WHITE]],{size:52});
   const hx=960,hy=575,HR=125;
   const L=['ERP & SAP','Oracle & Databases','Mainframe','Files','Email'],R=['CRM & SaaS','Data Lakes','Documents','Imaging & Records','Legacy Apps'];
   const pills=[];L.forEach((s,i)=>pills.push({s,side:-1,i,y:375+i*92}));R.forEach((s,i)=>pills.push({s,side:1,i,y:375+i*92}));
@@ -223,15 +215,15 @@ function S2(t){ // data fabric
     ctx.save();ctx.rotate(t*.3);ctx.setLineDash([3,9]);ctx.lineWidth=2.5;ctx.strokeStyle='rgba(160,210,255,0.8)';ctx.beginPath();ctx.arc(0,0,HR+26,0,7);ctx.stroke();ctx.restore();
     const g2=ctx.createRadialGradient(-30,-40,10,0,0,HR);g2.addColorStop(0,'#16305E');g2.addColorStop(1,'#08132B');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(0,0,HR,0,7);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=BLUE;ctx.shadowColor=BLUE;ctx.shadowBlur=30;ctx.stroke();ctx.shadowBlur=0;
     txt('SOLIX',0,-48,{size:22,weight:800,ls:6,color:RED,align:'center',shadow:false});
-    txt('Common Data',0,-8,{size:34,weight:800,align:'center',shadow:false});txt('Platform',0,30,{size:34,weight:800,align:'center',shadow:false});
+    txt('Common Data',0,-8,{size:34,weight:800,align:'center',shadow:false});txt('Platform (CDP)',0,30,{size:29,weight:800,align:'center',shadow:false});
     const sk=E(t,25.3,.6);txt('Structured · Unstructured',0,64,{size:16,weight:500,color:GRAY,align:'center',alpha:sk,shadow:false});txt('Current · Historical',0,86,{size:16,weight:500,color:GRAY,align:'center',alpha:sk,shadow:false});
     ctx.restore();}
   // capability chips
-  const chips=[[28.25,'Enterprise Archiving','wh'],[29.3,'Data Governance','shield'],[30.3,'Content Services','doc']];
-  const cw=chips.map(c=>tw(c[1],24,700)+90),tot=cw.reduce((a,b)=>a+b,0)+2*24;let cx=960-tot/2;
+  const chips=[[28.25,'Solix Common Data Platform (CDP)','graph'],[29.3,'Solix Enterprise Data Governance (EDG)','shield'],[30.3,'Solix Enterprise Content Services (ECS)','doc']];
+  const cw=chips.map(c=>tw(c[1],21,700)+84),tot=cw.reduce((a,b)=>a+b,0)+2*24;let cx=960-tot/2;
   chips.forEach(([t0,s,ic],i)=>{const k=E(t,t0,.5);const w=cw[i];if(k>0){const flash=Math.max(0,1-(t-t0)/1.2);
     ctx.save();ctx.globalAlpha*=k;ctx.translate(0,(1-k)*20);rr(cx,808,w,56,28);ctx.fillStyle=`rgba(${Math.round(lerp(10,227,flash))},${Math.round(lerp(16,32,flash))},${Math.round(lerp(34,42,flash))},0.8)`;ctx.shadowColor=RED;ctx.shadowBlur=20*flash+6;ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle=RED;ctx.stroke();
-    icon(ic,cx+36,836,26,WHITE);txt(s,cx+60,845,{size:24,weight:700,shadow:false});ctx.restore();}cx+=w+24;});
+    icon(ic,cx+36,836,26,WHITE);txt(s,cx+60,844,{size:21,weight:700,shadow:false});ctx.restore();}cx+=w+24;});
   const dk=E(t,31.9,.7);if(dk>0)rich([['DEPLOYED YOUR WAY   ',RED],['Managed SaaS  ·  Hybrid Cloud  ·  On-Premise',WHITE]],960,935+(1-dk)*15,{size:24,weight:700,ls:1,align:'center',alpha:dk});
   ctx.restore();
 }
@@ -273,11 +265,11 @@ function S4(t){ // EAI solutions
   const a=env(t,59.8,80.9,.6,.6);if(a<=0)return;ctx.save();ctx.globalAlpha=a;
   ctx.save();ctx.globalAlpha*=HEADA;heading(t,59.9,80.9,'04  ·  TRANSFORMATION ACROSS EAI SOLUTIONS',[['ENTERPRISE AI, ',WHITE],['BUILT FOR INDUSTRY',RED]]);ctx.restore();
   // intro: three solution tiles
-  const ia=env(t,60.2,63.7,.4,.5);if(ia>0){const items=[['heart','SOLIX EAI','HEALTHCARE','Clinical & operational AI'],['flask','SOLIX EAI','PHARMA','Discovery & development'],['cap','SOLIX','ACADEMY','Enterprise AI learning']];
+  const ia=env(t,60.2,63.45,.4,.5);if(ia>0){const items=[['flask','SOLIX EAI','PHARMA','Discovery & development'],['heart','SOLIX EAI','HEALTHCARE','Clinical & operational AI'],['cap','SOLIX','ACADEMY','Enterprise AI learning']];
     items.forEach(([ic,k1,ti,ds],i)=>{const k=E(t,60.5+i*.35,.7);const w=480,h=300,x=960-(3*w+2*40)/2+i*(w+40),y=420;ctx.save();ctx.globalAlpha*=ia*k;ctx.translate(0,(1-k)*40);
       panel(x,y,w,h,{});iconBadge(ic,x+w/2,y+85,46,1);txt(k1,x+w/2,y+180,{size:20,weight:800,ls:6,color:RED,align:'center',shadow:false});txt(ti,x+w/2,y+228,{size:44,weight:800,align:'center',shadow:false});txt(ds,x+w/2,y+268,{size:22,weight:500,color:GRAY,align:'center',shadow:false});ctx.restore();});}
   // Pharma
-  const pa=env(t,71.4,76.3,.5,.5);if(pa>0){ctx.save();ctx.globalAlpha*=pa;
+  const pa=env(t,71.4,76.1,.5,.55);if(pa>0){ctx.save();ctx.globalAlpha*=pa;
     molecule(t,1360,600,1.15,E(t,71.4,1.0));
     const labs=[['TRIALS',1080,380],['COMPOUNDS',1650,395],['ASSAYS',1700,800],['GENOMICS',1050,840]];
     labs.forEach(([s,x,y],i)=>{const k=E(t,72.2+i*.2,.5);if(k<=0)return;ctx.save();ctx.globalAlpha*=k;ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fillStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=12;ctx.fill();ctx.setLineDash([4,6]);ctx.strokeStyle='rgba(255,255,255,0.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(lerp(x,1360,.35),lerp(y,600,.35));ctx.stroke();
@@ -350,7 +342,7 @@ function S8(t){ // white end card
   ctx.restore();
 }
 // ===== Approved EAI Healthcare segment (replicates 1st-video visuals), real time =====
-const HC0=63.40, HCD=16.22, HC1=HC0+24.22; // healthcare window [63.40, 87.62)
+const P0=63.40, HC0=68.10, HCD=16.22, HC1=HC0+24.22; // healthcare window [63.40, 87.62)
 let HEADA=1;
 const HBLUE='#3FA9E6', HRED2='#F0505A';
 function gloss(x,y,r,dim=0,a=1){
@@ -461,13 +453,13 @@ function SH(t){
 }
 window.renderFrame=(t)=>{
   ctx.clearRect(0,0,W,H);
-  const tm = t<HC0 ? t : (t<HC1 ? HC0+(t-HC0)*(71.4-HC0)/(HC1-HC0) : t-HCD);
-  HEADA = t<HC0 ? 1 : (t<HC1 ? clamp(1-(t-HC0)/.5)+clamp((t-(HC1-.45))/.45) : 1);
-  if(t<HC0){S0(t);S1(t);S2(t);S3(t);S4(t);}
-  else if(t<HC1){S4(Math.min(tm,63.9)+(t>HC1-.5?0:0)); }
-  else {S4(tm);S5(tm);S6(tm);S7(tm);}
+  const tm = t<P0 ? t : (t<HC0 ? t+8.0 : (t<HC1 ? 76.10 : t-HCD));
+  HEADA = t<HC0-0.5 ? 1 : (t<HC0 ? clamp((HC0-t)/.5) : (t<HC1 ? 0 : clamp((t-HC1)/.5)));
+  if(t<P0){S0(t);S1(t);S2(t);S3(t);S4(t);}
+  else if(t<HC0){S4(tm);}
+  else if(t>=HC1){S4(tm);S5(tm);S6(tm);S7(tm);}
   SH(t);
-  chrome(tm);
+  chrome(t<P0 ? t : (t<HC1 ? 70 : tm));
   S8(tm);
   return true;};
 
