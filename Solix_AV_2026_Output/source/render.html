@@ -451,7 +451,7 @@ function SH(t){
       ctx.restore();});
     ctx.restore();}
 }
-window.renderFrame=(t)=>{
+const renderV3=(t)=>{
   ctx.clearRect(0,0,W,H);
   const tm = t<P0 ? t : (t<HC0 ? t+8.0 : (t<HC1 ? 76.10 : t-HCD));
   HEADA = t<HC0-0.5 ? 1 : (t<HC0 ? clamp((HC0-t)/.5) : (t<HC1 ? 0 : clamp((t-HC1)/.5)));
@@ -463,5 +463,9 @@ window.renderFrame=(t)=>{
   S8(tm);
   return true;};
 
+// v4: retimed Section 02 (new VO) via piecewise-linear warp to v3 timeline
+const WARP=[[0,0],[21.55,21.55],[21.687,21.86],[25.07,23.8],[30.39,28.25],[31.93,29.3],[34.17,30.3],[37.06,31.9],[38.43,33.13],[38.60,33.35]];
+function warp(t){ if(t>=38.60) return t-5.25; for(let i=1;i<WARP.length;i++){const [a0,b0]=WARP[i-1],[a1,b1]=WARP[i]; if(t<a1) return b0+(t-a0)*(b1-b0)/(a1-a0);} return t-5.25; }
+window.renderFrame=(t)=>renderV3(warp(t));
 window.ready=init();
 </script></body></html>

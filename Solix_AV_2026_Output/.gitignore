@@ -2,3 +2,5 @@
 *.mov
 parts/
 !alpha_clips/*.mov
+alpha_clips_v3_old/
+parts_v5/
