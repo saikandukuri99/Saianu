@@ -1032,7 +1032,7 @@ def sc_ask(C, t, A=1.0, show_pin=True):
 
 # ================================================================== SCENE 8: answered -> AI-activated data
 T9 = TL[8]["start"]; T_THATS = wt(8, 0); T_IT = wt(8, 1); T_DEAD = wt(8, 6); T_ANYM = wt(8, 8)
-T_ITS = wt(8, 9); T_AI = wt(8, 10); T_DATA = wt(8, 13)
+T_ITS = wt(8, 9); T_AI = wt(8, 10); T_DATA = wt(8, 11)
 
 @functools.lru_cache(None)
 def sent_label():

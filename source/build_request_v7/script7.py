@@ -36,7 +36,7 @@ LINES = [
                          ("and every question is permission-checked and audit-logged.", 7)]),
     ("09_F", "F", 0.0, [("That's it?", 2),
                         ("Our application history isn't locked away anymore.", 7),
-                        ("It's AI-activated data!", 5)]),
+                        ("It's AI-activated data!", 3)]),
 ]
 import subprocess
 def _dur(lid):
