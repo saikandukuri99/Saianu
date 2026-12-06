@@ -19,3 +19,8 @@ Line 09 was re-recorded with the same female voice (Tiffany) and the same delive
 > *"That's it? Our application history isn't **locked away** anymore. It's AI-activated data!"*
 
 All other voice-over lines and the music are the same as v6.
+
+## Final fixes
+
+- **"AI" said as one word:** the silent gap between "A" and "I" (about 0.24 s) is cut from the same take, so "AI-activated" flows without a pause.
+- **Tagline on one line:** "Solix CDP. Built for enterprise applications." now shares one baseline. Before, the blue words were each centred on their own letters, so they sat at different heights.

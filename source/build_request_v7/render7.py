@@ -1251,7 +1251,13 @@ def end_logo_big():
 
 @functools.lru_cache(None)
 def end_tag_word(w, blue):
-    if blue: return GT(w, "x", 64, (140, 200, 255), (90, 165, 255))
+    if blue:
+        m = TB(w, "x", 64).getchannel("A")
+        arr = np.zeros((m.height, m.width, 4), np.uint8)
+        xs = np.linspace(0, 1, m.width)[None, :, None]
+        arr[..., :3] = (np.array((140, 200, 255)) * (1 - xs) + np.array((90, 165, 255)) * xs).astype(np.uint8)
+        arr[..., 3] = np.array(m)
+        return Image.fromarray(arr, "RGBA")
     return TB(w, "x", 64)
 
 @functools.lru_cache(None)
