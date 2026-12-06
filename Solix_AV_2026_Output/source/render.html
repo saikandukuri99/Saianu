@@ -332,6 +332,22 @@ function S7(t){ // tagline
   if(k3>0){ctx.save();const w2=tw('AI-ACTIVATED',70,900),x=960+tw('FROM AI-READY TO AI-ACTIVATED',70,900)/2-w2;ctx.fillStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=20;ctx.fillRect(x,745,w2*k3,6);ctx.restore();}
   ctx.restore();
 }
+function S7N(t){ // closing tagline (final timeline): aligned to new VO
+  const a=env(t,117.67,126.8,.5,.5);if(a<=0)return;ctx.save();ctx.globalAlpha=a;
+  const k=E(t,117.87,.9);const L=IMG.logo,w=740,h=w*L.height/L.width;
+  ctx.save();ctx.globalAlpha*=k;ctx.translate(960,385);const s=.88+.12*eo(clamp((t-117.87)/.9))+(t-117.87)*0.004;ctx.scale(s,s);ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=30;ctx.drawImage(L,-w/2,-h/2,w,h);ctx.restore();
+  const k2=E(t,119.15,.7),k3=E(t,120.85,.5),SZ=72;
+  const A1='FROM AI-READY TO ',A2='AI-ACTIVATED',wp=tw('FROM AI-READY TO',SZ,900),wf=tw(A1+A2,SZ,900),w1=tw(A1,SZ,900),w2=tw(A2,SZ,900);
+  const lx=960-(wp+(wf-wp)*eio(clamp((t-120.75)/.55)))/2;
+  rich([[A1,WHITE],[A2,RED,k3]],lx,660+(1-k2)*20,{size:SZ,weight:900,alpha:k2});
+  if(k3>0){ctx.save();ctx.fillStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=20;ctx.fillRect(lx+w1,684,w2*k3,6);ctx.restore();}
+  const k4=E(t,122.65,.8);
+  if(k4>0)txt('RE-IMAGINING GLOBAL CAPABILITIES & SHARED SERVICES',960,768+(1-k4)*16,{size:36,weight:700,ls:4,color:WHITE,align:'center',alpha:k4});
+  const k5=E(t,123.7,.9);
+  if(k5>0){ctx.save();ctx.globalAlpha*=k5;ctx.fillStyle=RED;ctx.fillRect(960-60*k5,900,120*k5,3);ctx.restore();
+    rich([['BUILT IN INDIA',GRAY],['   •   ',RED],['GOVERNED GLOBALLY',GRAY],['   •   ',RED],['SERVED EVERYWHERE',GRAY]],960,960,{size:24,weight:700,ls:6,align:'center',alpha:k5});}
+  ctx.restore();
+}
 function S8(t){ // white end card
   if(t<100.4)return;const p=eio(clamp((t-100.4)/.8));
   ctx.save();ctx.beginPath();ctx.arc(960,540,Math.hypot(960,540)*p,0,7);ctx.clip();ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);
@@ -458,7 +474,7 @@ const renderV3=(t)=>{
   HEADA = t<HC0-0.5 ? 1 : (t<HC0 ? clamp((HC0-t)/.5) : (t<HC1 ? 0 : clamp((t-HC1)/.5)));
   if(t<P0){S0(t);S1(t);S2(t);S3(t);S4(t);}
   else if(t<HC0){S4(tm);}
-  else if(t>=HC1){S4(tm);S5(tm);S6(tm);S7(tm);}
+  else if(t>=HC1){S4(tm);S5(tm);S6(tm);S7N(T2);}
   SH(t);
   chrome(t<P0 ? t : (t<HC1 ? 70 : tm));
   S8(tm);
@@ -467,6 +483,7 @@ const renderV3=(t)=>{
 // v4: retimed Section 02 (new VO) via piecewise-linear warp to v3 timeline
 const WARP=[[0,0],[21.55,21.55],[21.687,21.86],[25.07,23.8],[30.39,28.25],[31.93,29.3],[34.17,30.3],[37.06,31.9],[38.43,33.13],[38.60,33.35]];
 function warp(t){ if(t>=38.60) return t-5.25; for(let i=1;i<WARP.length;i++){const [a0,b0]=WARP[i-1],[a1,b1]=WARP[i]; if(t<a1) return b0+(t-a0)*(b1-b0)/(a1-a0);} return t-5.25; }
-window.renderFrame=(t)=>renderV3(warp(t));
+let T2=0;const EA=119.0,D3=4.63;
+window.renderFrame=(t)=>{T2=t;renderV3(t<EA?warp(t):(t<EA+D3?warp(EA):warp(t-D3)));};
 window.ready=init();
 </script></body></html>

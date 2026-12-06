@@ -1,11 +1,11 @@
 # Original corporate/tech underscore, synthesized in code. usage: music.py D2 TOTAL out.wav
 import sys, numpy as np, soundfile as sf
 from scipy.signal import fftconvolve, butter, sosfilt
-D2=float(sys.argv[1]); TOTAL=float(sys.argv[2]); OUT=sys.argv[3]
+D2=float(sys.argv[1]); TOTAL=float(sys.argv[2]); OUT=sys.argv[3]; D3=float(sys.argv[4]) if len(sys.argv)>4 else 0.0
 SR=48000; N=int(TOTAL*SR)+SR
 BPM=112; B=60/BPM; BAR=4*B
 def T(v3):  # v3 timeline -> final timeline
-    return v3 if v3<21.55 else v3+D2
+    return v3 if v3<21.55 else (v3+D2 if v3<113.75 else v3+D2+D3)
 rng=np.random.default_rng(3)
 L=np.zeros(N); R=np.zeros(N)
 def add(sig,t0,gain=1.0,pan=0.0):
