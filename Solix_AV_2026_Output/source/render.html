@@ -481,9 +481,9 @@ const renderV3=(t)=>{
   return true;};
 
 // v4: retimed Section 02 (new VO) via piecewise-linear warp to v3 timeline
-const WARP=[[0,0],[21.55,21.55],[21.687,21.86],[25.07,23.8],[30.39,28.25],[31.93,29.3],[34.17,30.3],[37.06,31.9],[38.43,33.13],[38.60,33.35]];
-function warp(t){ if(t>=38.60) return t-5.25; for(let i=1;i<WARP.length;i++){const [a0,b0]=WARP[i-1],[a1,b1]=WARP[i]; if(t<a1) return b0+(t-a0)*(b1-b0)/(a1-a0);} return t-5.25; }
-let T2=0;const EA=119.0,D3=4.63;
-window.renderFrame=(t)=>{T2=t;renderV3(t<EA?warp(t):(t<EA+D3?warp(EA):warp(t-D3)));};
+const WARP=[[0,0],[21.55,21.55],[21.63,21.86],[25.07,23.8],[31.87,28.25],[33.55,29.3],[35.87,30.3],[38.95,31.9],[40.03,33.13],[40.20,33.35]];
+function warp(t){ if(t>=40.20) return t-6.85; for(let i=1;i<WARP.length;i++){const [a0,b0]=WARP[i-1],[a1,b1]=WARP[i]; if(t<a1) return b0+(t-a0)*(b1-b0)/(a1-a0);} return t-6.85; }
+let T2=0;const DS=1.6,EA=119.0+DS,D3=4.63;
+window.renderFrame=(t)=>{T2=t-DS;renderV3(t<EA?warp(t):(t<EA+D3?warp(EA):warp(t-D3)));};
 window.ready=init();
 </script></body></html>
