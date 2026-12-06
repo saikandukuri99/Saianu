@@ -12,4 +12,10 @@ v7 follows the client's final reference video (`The_Request_FINAL_silent_4K_2026
 | End card | A gradient line splits open to reveal the Solix logo. Then the tagline **"Solix CDP. Built for enterprise applications."** appears word by word, followed by the red **"Talk to us at the booth →"** button. |
 | Everything else | Checked side by side against the reference: the problem scene, the breath/20+ years scene, the policy, database, Data Sense, Data Ask and answer scenes. All already matched, so they are unchanged. |
 
-The voice-over clips in `voiceover/` are the same as v6.
+## Voice-over update
+
+Line 09 was re-recorded with the same female voice (Tiffany) and the same delivery. Only "dead weight" is replaced:
+
+> *"That's it? Our application history isn't **locked away** anymore. It's AI-activated data!"*
+
+All other voice-over lines and the music are the same as v6.

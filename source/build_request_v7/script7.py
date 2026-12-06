@@ -4,7 +4,7 @@ import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAKE = os.environ.get("TAKE", "a")
-VO_DIR = os.path.join(HERE, "..", "vo6")
+VO_DIR = os.path.join(HERE, "..", "vo7")
 
 # (id, speaker, gap_after, [(caption text, number of transcript words it covers)])
 LINES = [
@@ -35,7 +35,7 @@ LINES = [
                          ("Every answer cites its source,", 5),
                          ("and every question is permission-checked and audit-logged.", 7)]),
     ("09_F", "F", 0.0, [("That's it?", 2),
-                        ("Our application history isn't dead weight anymore.", 7),
+                        ("Our application history isn't locked away anymore.", 7),
                         ("It's AI-activated data!", 5)]),
 ]
 import subprocess

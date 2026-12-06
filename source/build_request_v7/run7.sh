@@ -13,7 +13,7 @@ for X in a; do
   (for i in 0 1 2 3; do echo "file 'c$i.mp4'"; done) > out_$X/list.txt
   ffmpeg -y -v error -f concat -safe 0 -i out_$X/list.txt -c copy out_$X/video.mp4
   TAKE=$X python3 music7.py out_$X/music.wav
-  TAKE=$X python3 mix7.py out_$X/video.mp4 out_$X/music.wav ../vo6 out_$X/final.mp4
+  TAKE=$X python3 mix7.py out_$X/video.mp4 out_$X/music.wav ../vo7 out_$X/final.mp4
   echo "DONE $X"
 done
 echo ALLDONE
