@@ -335,17 +335,17 @@ function S7(t){ // tagline
 function S7N(t){ // closing tagline (final timeline): aligned to new VO
   const a=env(t,117.67,126.8,.5,.5);if(a<=0)return;ctx.save();ctx.globalAlpha=a;
   const k=E(t,117.87,.9);const L=IMG.logo,w=740,h=w*L.height/L.width;
-  ctx.save();ctx.globalAlpha*=k;ctx.translate(960,385);const s=.88+.12*eo(clamp((t-117.87)/.9))+(t-117.87)*0.004;ctx.scale(s,s);ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=30;ctx.drawImage(L,-w/2,-h/2,w,h);ctx.restore();
+  ctx.save();ctx.globalAlpha*=k;ctx.translate(960,392);const s=.88+.12*eo(clamp((t-117.87)/.9))+(t-117.87)*0.004;ctx.scale(s,s);ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=30;ctx.drawImage(L,-w/2,-h/2,w,h);ctx.restore();
   const k2=E(t,119.15,.7),k3=E(t,120.85,.5),SZ=72;
   const A1='FROM AI-READY TO ',A2='AI-ACTIVATED',wp=tw('FROM AI-READY TO',SZ,900),wf=tw(A1+A2,SZ,900),w1=tw(A1,SZ,900),w2=tw(A2,SZ,900);
   const lx=960-(wp+(wf-wp)*eio(clamp((t-120.75)/.55)))/2;
-  rich([[A1,WHITE],[A2,RED,k3]],lx,660+(1-k2)*20,{size:SZ,weight:900,alpha:k2});
-  if(k3>0){ctx.save();ctx.fillStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=20;ctx.fillRect(lx+w1,684,w2*k3,6);ctx.restore();}
+  rich([[A1,WHITE],[A2,RED,k3]],lx,622+(1-k2)*20,{size:SZ,weight:900,alpha:k2});
+  if(k3>0){ctx.save();ctx.fillStyle=RED;ctx.shadowColor=RED;ctx.shadowBlur=20;ctx.fillRect(lx+w1,646,w2*k3,6);ctx.restore();}
   const k4=E(t,122.65,.8);
-  if(k4>0)txt('RE-IMAGINING GLOBAL CAPABILITIES & SHARED SERVICES',960,768+(1-k4)*16,{size:36,weight:700,ls:4,color:WHITE,align:'center',alpha:k4});
+  if(k4>0)txt('RE-IMAGINING GLOBAL CAPABILITIES & SHARED SERVICES',960,717+(1-k4)*16,{size:36,weight:700,ls:4,color:WHITE,align:'center',alpha:k4});
   const k5=E(t,123.7,.9);
-  if(k5>0){ctx.save();ctx.globalAlpha*=k5;ctx.fillStyle=RED;ctx.fillRect(960-60*k5,900,120*k5,3);ctx.restore();
-    rich([['BUILT IN INDIA',GRAY],['   •   ',RED],['GOVERNED GLOBALLY',GRAY],['   •   ',RED],['SERVED EVERYWHERE',GRAY]],960,960,{size:24,weight:700,ls:6,align:'center',alpha:k5});}
+  if(k5>0){
+    rich([['BUILT IN INDIA',GRAY],['   •   ',RED],['GOVERNED GLOBALLY',GRAY],['   •   ',RED],['SERVED EVERYWHERE',GRAY]],960,771,{size:24,weight:700,ls:6,align:'center',alpha:k5});}
   ctx.restore();
 }
 function S8(t){ // white end card
