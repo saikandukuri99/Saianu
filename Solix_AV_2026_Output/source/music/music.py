@@ -4,8 +4,10 @@ from scipy.signal import fftconvolve, butter, sosfilt
 D2=float(sys.argv[1]); TOTAL=float(sys.argv[2]); OUT=sys.argv[3]; D3=float(sys.argv[4]) if len(sys.argv)>4 else 0.0
 SR=48000; N=int(TOTAL*SR)+SR
 BPM=112; B=60/BPM; BAR=4*B
+D0=float(sys.argv[5]) if len(sys.argv)>5 else 0.0
 def T(v3):  # v3 timeline -> final timeline
-    return v3 if v3<21.55 else (v3+D2 if v3<113.75 else v3+D2+D3)
+    x = v3 if v3<21.55 else (v3+D2 if v3<113.75 else v3+D2+D3)
+    return x if x<18.6 else x-D0
 rng=np.random.default_rng(3)
 L=np.zeros(N); R=np.zeros(N)
 def add(sig,t0,gain=1.0,pan=0.0):

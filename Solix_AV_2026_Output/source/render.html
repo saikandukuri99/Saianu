@@ -445,8 +445,9 @@ function SH(t){
       ctx.restore();});
     // centre sphere
     const s=.55+.45*eback(ck);ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);boltCircle(0,0,180,ck);
-    const g=ctx.createRadialGradient(-60,-80,10,-20,-30,200);g.addColorStop(0,'rgba(255,255,255,0.22)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.globalAlpha*=ck;ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,176,0,7);ctx.fill();ctx.restore();
-    rich([['EAI ',RED],['HEALTHCARE',WHITE]],cx,838,{size:42,weight:800,align:'center',alpha:E(t,w(9.2),.7)});
+    const g=ctx.createRadialGradient(-60,-80,10,-20,-30,200);g.addColorStop(0,'rgba(255,255,255,0.22)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.globalAlpha*=ck;ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,176,0,7);ctx.fill();
+    txt('SOLIX',0,221,{size:29,weight:800,ls:9,color:WHITE,align:'center',blur:14});ctx.restore();
+    rich([['SOLIX ',WHITE],['EAI ',RED],['HEALTHCARE',WHITE]],cx,838,{size:42,weight:800,align:'center',alpha:E(t,w(9.2),.7)});
     ctx.restore();}
   // ---- Beat D: healthcare capabilities ----
   const D=env(t,w(17.25),HC1-0.05,.5,.45);
@@ -485,5 +486,7 @@ const WARP=[[0,0],[21.55,21.55],[21.63,21.86],[25.07,23.8],[31.87,28.25],[33.55,
 function warp(t){ if(t>=40.20) return t-6.85; for(let i=1;i<WARP.length;i++){const [a0,b0]=WARP[i-1],[a1,b1]=WARP[i]; if(t<a1) return b0+(t-a0)*(b1-b0)/(a1-a0);} return t-6.85; }
 let T2=0;const DS=1.6,EA=119.0+DS,D3=4.63;
 window.renderFrame=(t)=>{T2=t-DS;renderV3(t<EA?warp(t):(t<EA+D3?warp(EA):warp(t-D3)));};
+const _rf=window.renderFrame;function cutmap(t){if(t<17.1)return t;if(t<17.2)return 17.1+(t-17.1)*15;if(t<18.55)return 18.6+(t-17.2);if(t<18.65)return 19.95+(t-18.55)*16;return t+2.9;}
+window.renderFrame=(t)=>_rf(cutmap(t));
 window.ready=init();
 </script></body></html>
