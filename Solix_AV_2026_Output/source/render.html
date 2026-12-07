@@ -287,7 +287,7 @@ function S4(t){ // EAI solutions
       ctx.save();ctx.beginPath();ctx.arc(cx,cy,R1,a0,a1);ctx.arc(cx,cy,R0,a1,a0,true);ctx.closePath();
       const g=ctx.createRadialGradient(cx,cy,R0,cx,cy,R1);g.addColorStop(0,'#FFE9EB');g.addColorStop(1,'#F7C9CE');ctx.fillStyle=g;ctx.shadowColor='rgba(227,32,42,0.55)';ctx.shadowBlur=26;ctx.fill();
       ctx.lineWidth=8;ctx.strokeStyle='rgba(160,20,30,0.85)';ctx.beginPath();ctx.arc(cx,cy,R1-4,a0,a1);ctx.stroke();ctx.restore();
-      const am=-Math.PI/2+i*Math.PI/2+Math.PI/4,rm=(R0+R1)/2+6,lx=cx+rm*Math.cos(am),ly=cy+rm*Math.sin(am);const tk=E(t,76.8+i*.45,.5);
+      const am=-Math.PI/2+i*Math.PI/2+Math.PI/4,rm=(R0+R1)/2+6,lx=cx+rm*Math.cos(am)-(i===1?6:0),ly=cy+rm*Math.sin(am)-(i===1||i===2?18:0);const tk=E(t,76.8+i*.45,.5);
       ctx.save();ctx.globalAlpha*=tk;icon(ic,lx,ly-38,28,RED);txt(l1,lx,ly+2,{size:19,weight:800,color:'#3A0A10',align:'center',shadow:false});txt(l2,lx,ly+26,{size:19,weight:800,color:'#3A0A10',align:'center',shadow:false});ctx.restore();});
     const ck=E(t,76.3,.7);ctx.save();ctx.globalAlpha*=ck;ctx.beginPath();ctx.arc(cx,cy,R0-14,0,7);ctx.fillStyle='#FFFFFF';ctx.shadowColor='rgba(0,0,0,0.4)';ctx.shadowBlur=20;ctx.fill();
     ['Your AI','Journey','Starts Here'].forEach((s,i)=>txt(s,cx,cy-22+i*30,{size:25,weight:800,color:RED,align:'center',shadow:false}));ctx.restore();
