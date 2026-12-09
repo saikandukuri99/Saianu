@@ -1,0 +1,3 @@
+id,type,format,label,title,media,media_start,keep_audio,name1,designation1,company1,name2,designation2,company2,name3,designation3,company3,name4,designation4,company4,name5,designation5,company5,name6,designation6,company6
+REF1_Keynote,keynote,both,,Building the *Agentic Enterprise*,,,,Speaker Name,Chief Technology Officer,Company Name
+REF2_Panel,panel,both,,AI-Ready Data: From *Governance* to _Action_,,,,Moderator Name,Designation,Company,Panelist Name,Designation,Company,Panelist Name,Designation,Company,Panelist Name,Designation,Company

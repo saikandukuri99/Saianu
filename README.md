@@ -1,5 +1,7 @@
 # Solix Empower 2026 – AV ("The Agentic Enterprise")
 
+**New: 8-second LinkedIn session-post template for keynotes and panels** (`social_template/`, references in `output/social_posts/`). See `social_template/README.md`.
+
 **Current: 90-second cut, delivered as separate parts for Premiere Pro.** Everything is in `output/90s_cut_parts/`:
 - `02_Foundation`, `03_Enterprise_AI`, `04_Data_Lifecycle`, `05a`–`05e` (EAI Pharma / Healthcare / Academy, approved), `06_Customers_Recognition`, `07_Close`. Each part comes as:
   - `.mp4`: 1080p video with the voice-over only, no subtitles burned in;
