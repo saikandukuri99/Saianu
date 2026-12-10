@@ -44,6 +44,13 @@
   #frame { border-radius: 22px; overflow: hidden; background: #07051a;
            box-shadow: 0 34px 80px rgba(0,0,0,.55), 0 0 0 2px rgba(255,255,255,.14); }
   #media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #cutBg { position: absolute; inset: 0; display: none; overflow: hidden;
+           background: radial-gradient(ellipse at 50% 115%, #3a2f95 0%, #1d1658 45%, #0c0928 100%); }
+  #cutBg .glow { position: absolute; border-radius: 50%; }
+  #cutBg .ring { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.10); }
+  #cutBg .ring.dash { border: 2px dashed rgba(63,182,255,.35); }
+  #cutBg .floor { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(0,136,207,0), rgba(0,136,207,.25)); }
+  #frame.cutout #media { object-fit: contain; width: auto; inset: auto; left: 50%; filter: drop-shadow(0 20px 40px rgba(0,0,0,.55)); }
   #frameShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(5,3,25,.55) 100%); }
   #onstage { position: absolute; font-family: "IT"; font-weight: 600; letter-spacing: .18em; color: #fff;
              background: rgba(10,8,35,.55); border-radius: 999px; display: flex; align-items: center; backdrop-filter: blur(6px); }
@@ -106,6 +113,7 @@
   <div id="corners"></div>
   <div id="frame" class="abs">
     <div id="placeholder"></div>
+    <div id="cutBg"></div>
     <img id="media" alt="" style="display:none">
     <div id="frameShade"></div>
     <div id="onstage"><i></i><span>ON STAGE</span></div>
@@ -252,6 +260,22 @@ window.setup = async function (cfg) {
   if (frames.length) {
     media.style.display = "block"; $("placeholder").style.display = "none";
     media.style.objectPosition = C.focus || "50% 40%"; media.style.transformOrigin = C.focus || "50% 40%";
+    if (C.cutout) {            // transparent PNG: speaker on a branded stage, bottom-anchored
+      $("frame").classList.add("cutout");
+      const cb = $("cutBg"); cb.style.display = "block";
+      const g = fr.h * 1.25;
+      cb.innerHTML = `
+        <div class="glow" style="width:${g}px;height:${g}px;left:${fr.w / 2 - g / 2}px;top:${fr.h * .05}px;background:radial-gradient(circle, rgba(0,136,207,.55), rgba(0,136,207,0) 62%)"></div>
+        <div class="glow" style="width:${g * .8}px;height:${g * .8}px;left:${-g * .25}px;top:${fr.h * .45}px;background:radial-gradient(circle, rgba(238,36,36,.30), rgba(238,36,36,0) 62%)"></div>
+        <div class="ring" id="r1" style="width:${fr.h * .95}px;height:${fr.h * .95}px;left:${fr.w / 2 - fr.h * .475}px;top:${fr.h * .06}px"></div>
+        <div class="ring dash" id="r2" style="width:${fr.h * 1.25}px;height:${fr.h * 1.25}px;left:${fr.w / 2 - fr.h * .625}px;top:${-fr.h * .09}px"></div>
+        <div class="ring" id="r3" style="width:${fr.h * 1.6}px;height:${fr.h * 1.6}px;left:${fr.w / 2 - fr.h * .8}px;top:${-fr.h * .27}px"></div>
+        <div class="floor" style="height:${fr.h * .3}px"></div>`;
+      const ch = fr.h * (C.cutoutScale || 1.12);
+      px(media, { height: ch, top: fr.h * .07 });
+      media.style.transformOrigin = "50% 100%";
+      $("frameShade").style.background = "linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(5,3,25,.45) 100%)";
+    }
     // preload first + decode
     await loadImg(frames[0]);
   } else {
@@ -411,7 +435,17 @@ window.renderAt = function (t) {
     const mt = clamp(t - T.mediaIn, 0, T.mediaDur);
     const idx = frames.length === 1 ? 0 : Math.min(frames.length - 1, Math.floor(mt * C.fps));
     const kb = frames.length === 1 ? 1.12 - .12 * eInOut(1 - mt / T.mediaDur) : 1.06 - .06 * eOut(mt / T.mediaDur);
-    const media = $("media"); media.style.transform = `scale(${kb})`;
+    const media = $("media");
+    if (C.cutout) {
+      const rise = eOut(prog(t, .9, 1.9)), push = 1 + .06 * eInOut(clamp((t - 1) / 5.6));
+      media.style.transform = `translateX(-50%) translateY(${(1 - rise) * 14}%) scale(${push})`;
+      media.style.opacity = rise;
+      const r1 = document.getElementById("r1"), r2 = document.getElementById("r2"), r3 = document.getElementById("r3");
+      const rp = eOut(prog(t, .9, 1.8));
+      if (r1) { r1.style.transform = `scale(${.6 + .4 * rp})`; r1.style.opacity = rp;
+                r2.style.transform = `scale(${.7 + .3 * rp}) rotate(${t * 12}deg)`; r2.style.opacity = rp;
+                r3.style.transform = `scale(${.8 + .2 * rp + Math.sin(t * 1.5) * .015})`; r3.style.opacity = rp * .8; }
+    } else media.style.transform = `scale(${kb})`;
     const src = frames[idx];
     if (src !== lastSrc) {
       lastSrc = src;

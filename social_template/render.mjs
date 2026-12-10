@@ -67,7 +67,7 @@ async function renderOne(browser, row, format) {
   await page.goto(pathToFileURL(path.join(HERE, "template.html")).href);
   await page.evaluate(cfg => window.setup(cfg), {
     ...EVENT, format, type: (row.type || "keynote").toLowerCase(), label: row.label || "", title: row.title || "",
-    people, frames, image, fps: FPS, focus: row.media_focus ? `${row.media_focus.replace(/%?$/, "%")} 40%` : ""
+    people, frames, image, fps: FPS, cutout: /\.png$/i.test(row.media || "") && row.cutout !== "no", focus: row.media_focus ? `${row.media_focus.replace(/%?$/, "%")} 40%` : ""
   });
 
   fs.mkdirSync(OUT, { recursive: true });
