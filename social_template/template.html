@@ -259,7 +259,7 @@ window.setup = async function (cfg) {
   const media = $("media");
   if (frames.length) {
     media.style.display = "block"; $("placeholder").style.display = "none";
-    media.style.objectPosition = C.focus || "50% 40%"; media.style.transformOrigin = C.focus || "50% 40%";
+    media.style.objectPosition = C.focus || "50% 40%"; media.style.transformOrigin = C.zoomTo || C.focus || "50% 40%";
     if (C.cutout) {            // transparent PNG: speaker on a branded stage, bottom-anchored
       $("frame").classList.add("cutout");
       const cb = $("cutBg"); cb.style.display = "block";
@@ -434,7 +434,7 @@ window.renderAt = function (t) {
   if (frames.length) {
     const mt = clamp(t - T.mediaIn, 0, T.mediaDur);
     const idx = frames.length === 1 ? 0 : Math.min(frames.length - 1, Math.floor(mt * C.fps));
-    const kb = frames.length === 1 ? 1.12 - .12 * eInOut(1 - mt / T.mediaDur) : 1.06 - .06 * eOut(mt / T.mediaDur);
+    const kb = frames.length === 1 ? 1 + (C.zoom || .22) * eInOut(clamp((t - .8) / 5.8)) : 1.06 - .06 * eOut(mt / T.mediaDur);
     const media = $("media");
     if (C.cutout) {
       const rise = eOut(prog(t, .9, 1.9)), push = 1 + .06 * eInOut(clamp((t - 1) / 5.6));

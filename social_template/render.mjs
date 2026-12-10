@@ -67,18 +67,23 @@ async function renderOne(browser, row, format) {
   await page.goto(pathToFileURL(path.join(HERE, "template.html")).href);
   await page.evaluate(cfg => window.setup(cfg), {
     ...EVENT, format, type: (row.type || "keynote").toLowerCase(), label: row.label || "", title: row.title || "",
-    people, frames, image, fps: FPS, cutout: /\.png$/i.test(row.media || "") && row.cutout !== "no", focus: row.media_focus ? `${row.media_focus.replace(/%?$/, "%")} 40%` : ""
+    people, frames, image, fps: FPS, cutout: /\.png$/i.test(row.media || "") && row.cutout !== "no", focus: row.media_focus ? row.media_focus.trim().split(/\s+/).concat("40").slice(0, 2).map(v => v.replace(/%?$/, "%")).join(" ") : "", zoomTo: row.zoom_to ? row.zoom_to.trim().split(/\s+/).map(v => v.replace(/%?$/, "%")).join(" ") : ""
   });
 
   fs.mkdirSync(OUT, { recursive: true });
   const base = path.join(OUT, `${id}_${format}`);
   const audio = mediaFile && VIDEO.test(mediaFile) && row.keep_audio !== "no" && hasAudio(mediaFile);
   const ff = ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-"];
-  if (audio) ff.push("-ss", String(start), "-t", String(MEDIA_DUR), "-i", mediaFile);
+  // optional background music (column "music", e.g. ../source/audio/music12.wav, with "music_start" seconds)
+  const musicFile = row.music ? path.resolve(HERE, row.music) : "";
+  const chains = [], labels = [];
+  let n = 1;
+  if (audio) { ff.push("-ss", String(start), "-t", String(MEDIA_DUR), "-i", mediaFile);
+    chains.push(`[${n}:a]aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st=${MEDIA_DUR - 0.6}:d=0.6,adelay=${MEDIA_IN * 1000}|${MEDIA_IN * 1000},apad,atrim=0:${DUR}[c]`); labels.push("[c]"); n++; }
+  if (musicFile) { ff.push("-ss", String(parseFloat(row.music_start || "0") || 0), "-t", String(DUR), "-i", musicFile);
+    chains.push(`[${n}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${audio ? 0.35 : 0.85},afade=t=in:d=0.4,afade=t=out:st=${DUR - 1.2}:d=1.2,apad,atrim=0:${DUR}[m]`); labels.push("[m]"); n++; }
+  if (labels.length) ff.push("-filter_complex", chains.join(";") + ";" + (labels.length > 1 ? `${labels.join("")}amix=inputs=2:normalize=0,alimiter=limit=0.9[a]` : `${labels[0]}anull[a]`), "-map", "0:v", "-map", "[a]");
   else ff.push("-f", "lavfi", "-t", String(DUR), "-i", "anullsrc=r=48000:cl=stereo");
-  if (audio) ff.push("-filter_complex",
-    `[1:a]aresample=48000,afade=t=in:d=0.3,afade=t=out:st=${MEDIA_DUR - 0.6}:d=0.6,adelay=${MEDIA_IN * 1000}|${MEDIA_IN * 1000},apad,atrim=0:${DUR}[a]`,
-    "-map", "0:v", "-map", "[a]");
   ff.push("-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-r", String(FPS),
     "-c:a", "aac", "-b:a", "192k", "-t", String(DUR), "-movflags", "+faststart", base + ".mp4");
   const enc = spawn("ffmpeg", ff, { stdio: ["pipe", "inherit", "inherit"] });
