@@ -22,6 +22,6 @@
       L.subtitles(ctx, t);
     },
     post: { paper: 0, grain: 0, vignette: 0.28 },
-    fadeOut: 1.4,
+    fadeOut: S.WIDE ? 1.4 : 0.5,
   });
 })();

@@ -72,7 +72,7 @@
 
   S.hidden = (ctx, t, sc) => {
     const u = t - sc.t0;
-    title(ctx, 'విజయం వెనుక... అదృశ్య కారణాలు', t, sc.t0 + 0.2);
+    title(ctx, WIDE ? 'విజయం వెనుక... అదృశ్య కారణాలు' : 'అదృశ్య కారణాలు', t, sc.t0 + 0.2);
     const wy = WIDE ? H * 0.47 : H * 0.36;
     const sk = outCubic(u / 0.8);
     // iceberg: hidden mass first (under water), then the water, then the tip
@@ -561,7 +561,7 @@
     items.forEach(([s, side, av], i) => {
       const ti = sc.t0 + 0.6 + i * Math.min(2.2, (dur - 1.5) / items.length), k = appear(ct, ti, 0.45);
       const y = (WIDE ? 250 : H * 0.25) + i * (WIDE ? 140 : 150);
-      const x = WIDE ? (side < 0 ? W * 0.28 : W * 0.72) : (side < 0 ? 110 : W - 110);
+      const x = WIDE ? (side < 0 ? W * 0.28 : W * 0.72) : (side < 0 ? 120 : W - 190);
       bubble(ctx, x, y, s, { side: side < 0 ? 1 : -1, avatar: av, scale: k, alpha: clamp(k), size: WIDE ? 32 : 34 });
     });
     // typing indicator
