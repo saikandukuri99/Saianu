@@ -1,7 +1,7 @@
 // THE FILM: background + the scene for time t (cross-fading into the next) + subtitles.
 (function () {
   const L = globalThis.LIB, S = globalThis.SCORE, D = globalThis.SCENES_DRAW, Studio = globalThis.Studio;
-  const XF = 0.45; // cross-fade length
+  const XF = 0.3; // cross-fade length
   Studio.film({
     async init() {
       await Studio.loadFont('Ramabhadra', 'fonts/Ramabhadra-Regular.ttf', '400');

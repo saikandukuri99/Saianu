@@ -16,10 +16,18 @@ LINES, START, END_HOLD, OUT_JS = spec['LINES'], spec['START'], spec['END_HOLD'],
 TARGET = spec.get('TARGET')
 VO_DIR = spec.get('VO_DIR', 'vo')
 EXTRA = spec.get('EXTRA', 0.0)
+SPEED = spec.get('SPEED', 1.0)        # narration tempo (pitch-preserving)
+GAP_SCALE = spec.get('GAP_SCALE', 1.0)  # shorten every pause by this factor
+for L in LINES:  # take times -> times in the sped-up take
+    L['a'] /= SPEED; L['b'] /= SPEED
+    if L.get('subs'): L['subs'] = [[ct / SPEED, tx] for ct, tx in L['subs']]
+    if L.get('kw'): L['kw'] = {k: v / SPEED for k, v in L['kw'].items()}
+    if 'gap' in L: L['gap'] *= GAP_SCALE
+spec['GAP'] *= GAP_SCALE
 for L in LINES[:-1]: L['gap'] = L.get('gap', spec['GAP']) + EXTRA
 
 def load(name):
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(VO_DIR, name + '.mp3'), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(VO_DIR, name + '.mp3'), '-af', f'atempo={SPEED}', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
                        capture_output=True, check=True)
     return np.frombuffer(r.stdout, dtype=np.float32).copy()
 

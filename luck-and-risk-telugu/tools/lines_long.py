@@ -1,11 +1,13 @@
 # Narration lines for the 3-minute film. Times (a, b, subs, kw) are seconds inside each ElevenLabs take,
 # taken from the word timestamps it returned. gap = pause after the line on the film timeline.
 OUT_JS = 'timeline.js'
-START = 3.0      # title card before the first word
+START = 0.5      # the first word comes right away
 GAP = 0.75
-END_HOLD = 6.0
-TARGET = 180.0
-EXTRA = 0.33   # the end card stretches to make the film 3:00
+END_HOLD = 5.0
+TARGET = None
+EXTRA = 0.0
+SPEED = 1.2
+GAP_SCALE = 0.75   # shorter pauses
 
 LINES = [
   # ---- 1. hook ----
@@ -16,7 +18,7 @@ LINES = [
   dict(id='1d', clip='s1', a=10.627, b=16.24, scene='hidden', text='కానీ, ఆ విజయం వెనుక మన కంటికి కనిపించని కొన్ని అదృశ్య కారణాలు ఉంటాయి.', gap=0.6),
   dict(id='1e', clip='s1', a=16.32, b=19.76, scene='twowords', text='అవే — అదృష్టం... మరియు రిస్క్!', kw={'luck': 17.2, 'risk': 18.8}, gap=1.0),
   dict(id='1f', clip='s1', a=19.787, b=23.12, scene='coin', text='ఇవి రెండూ ఒకే నాణేనికి రెండు వైపులాంటివి.', kw={'coin': 20.96}, gap=0.7),
-  dict(id='1g', clip='s1', a=23.2, b=25.68, scene='episode', text='ఈ రోజు మనం దీని గురించే మాట్లాడుకుందాం.', kw={'ep': 23.2}, gap=3.8),
+  dict(id='1g', clip='s1', a=23.2, b=25.68, scene='episode', text='ఈ రోజు మనం దీని గురించే మాట్లాడుకుందాం.', kw={'ep': 23.2}, gap=3.6),
   # ---- 2. core concept ----
   dict(id='2a', clip='s2', a=0.0, b=5.12, scene='world', text='ప్రపంచంలో జరిగే ప్రతీ సంఘటన వెనుక ఎన్నో అదృశ్య కారణాలు ఉంటాయి.', gap=0.6),
   dict(id='2b', clip='s2', a=5.147, b=12.88, scene='timing',
@@ -27,7 +29,7 @@ LINES = [
   dict(id='2e', clip='s2', a=21.387, b=27.28, scene='fork',
        subs=[[21.387, 'ఒకే పరిస్థితి ఒకరికి అదృష్టాన్ని ఇస్తే,'], [24.24, 'మరొకరికి ఊహించని రిస్క్‌ను తీసుకురావచ్చు.']],
        kw={'forkA': 22.5, 'forkB': 24.24}, gap=0.6),
-  dict(id='2f', clip='s2', a=27.307, b=30.48, scene='balance', text='అందుకే రెండింటినీ సమానంగా గౌరవించాలి.', kw={'level': 28.9}, gap=3.8),
+  dict(id='2f', clip='s2', a=27.307, b=30.48, scene='balance', text='అందుకే రెండింటినీ సమానంగా గౌరవించాలి.', kw={'level': 28.9}, gap=3.6),
   # ---- 3. the real story ----
   dict(id='3a', clip='s3', a=0.0, b=2.76, scene='bill', text='దీనికి బెస్ట్ ఎగ్జాంపుల్ — బిల్ గేట్స్.', kw={'name': 1.84}, gap=0.5),
   dict(id='3b', clip='s3', a=3.04, b=10.24, scene='school',
@@ -40,7 +42,7 @@ LINES = [
   dict(id='3g', clip='s3', a=27.744, b=32.24, scene='mountain', text='దురదృష్టవశాత్తూ ఆయన ఒక పర్వతారోహణ ప్రమాదంలో మరణించారు.', gap=0.7),
   dict(id='3h', clip='s3', a=32.32, b=34.0, scene='mountain', text='అది ఒక ఊహించని రిస్క్!', kw={'unexpected': 32.88}, gap=1.6),
   dict(id='3i', clip='s3', a=35.013, b=37.36, scene='paths', text='ఇద్దరూ అంతే ప్రతిభావంతులైనా...', gap=0.3),
-  dict(id='3j', clip='s3', a=37.413, b=42.96, scene='paths', text='అదృష్టం, రిస్క్ కారణంగా ఇద్దరి జీవిత గమనం పూర్తిగా వేరేలా మారిపోయింది.', kw={'split': 39.6}, gap=3.8),
+  dict(id='3j', clip='s3', a=37.413, b=42.96, scene='paths', text='అదృష్టం, రిస్క్ కారణంగా ఇద్దరి జీవిత గమనం పూర్తిగా వేరేలా మారిపోయింది.', kw={'split': 39.6}, gap=3.6),
   # ---- 4. conclusion + CTA ----
   dict(id='4a', clip='s4', a=0.08, b=5.52, scene='win', text='అందుకే ఫ్రెండ్స్, ఎవరి విజయాన్ని చూసినా 100% వాళ్ళ గొప్పతనం అనుకోకూడదు...', kw={'pct': 2.84}, gap=0.5),
   dict(id='4b', clip='s4', a=5.547, b=10.72, scene='lose', text='అలా అని ఎవరి ఓటమినైనా 100% వాళ్ళ చేతకానితనం అనుకోకూడదు.', kw={'pct2': 7.76}, gap=0.6),

@@ -1,9 +1,11 @@
 # Narration lines for the 55-second vertical reel (times inside the 'reel' ElevenLabs take).
 OUT_JS = 'timeline.js'
-START = 0.35
+START = 0.1
 GAP = 0.22
-END_HOLD = 1.5
-TARGET = 55.0
+END_HOLD = 2.0
+TARGET = None
+SPEED = 1.2
+GAP_SCALE = 0.8
 LINES = [
   dict(id='r1', clip='reel', a=0.16, b=3.48, scene='success', text='విజయం వెనుక కేవలం ప్రతిభ మాత్రమే ఉందా?', gap=0.35),
   dict(id='r2', clip='reel', a=3.984, b=4.8, scene='success', text='కాదు!', kw={'no': 3.984}, gap=0.3),

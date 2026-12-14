@@ -14,7 +14,7 @@
   const SAFE = U.safeArea(W, H);
   const WIDE = W / H > 1.2;
   const DURATION = TL.DUR;
-  const LEAD = 0.3; // a scene appears just before its first word
+  const LEAD = 0.2; // a scene appears just before its first word
 
   // chapter cards fill the long pauses after these scenes
   const CHAPTERS = {
