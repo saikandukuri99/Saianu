@@ -53,7 +53,7 @@ const kw = TL.kw;
 const popAt = (t, p = 1800, g = 0.18) => { if (t !== undefined) fx.addMono(I.pop(p, Math.round(t * 10)), t, g); };
 ['me', 'natural', 'them', 'effort', 'accept', 'understand', 'all', 'hands', 'control', 'humble', 'real', 'money', 'life', 'blame'].forEach((k, i) => popAt(kw[k], 1500 + (i % 4) * 300));
 if (kw.check) fx.addMono(I.ting(91), kw.check, 0.12);
-for (const k of ['luck', 'risk', 'self', 'change']) if (kw[k] !== undefined) { fx.addMono(I.thud(70, 0.12), kw[k], 0.5); fx.addMono(I.subBoom(1.2), kw[k], 0.3); verb.addMono(I.thud(70, 0.12), kw[k], 0.2); }
+for (const k of ['eluck', 'erisk', 'bself', 'luck', 'risk', 'self', 'change']) if (kw[k] !== undefined) { fx.addMono(I.thud(70, 0.12), kw[k], 0.5); fx.addMono(I.subBoom(1.2), kw[k], 0.3); verb.addMono(I.thud(70, 0.12), kw[k], 0.2); }
 for (const k of ['grow', 'less', 'less2', 'peace', 'thanks']) if (kw[k] !== undefined) { fx.addMono(I.ting(91), kw[k], 0.14); fx.addMono(I.ting(96), kw[k] + 0.18, 0.1); verb.addMono(I.ting(91), kw[k], 0.12); }
 for (const k of ['loss', 'ego']) if (kw[k] !== undefined) { const p = I.padNote(sc.m('A2'), 3, { cutoff: 500, attack: 0.4 }); fx.addStereo(p.L, p.R, kw[k] - 0.1, 0.12); fx.addMono(I.thud(55, 0.2), kw[k] + 0.1, 0.4); }
 if (kw.sub !== undefined) { fx.addMono(I.tvClick(), kw.sub, 0.35); fx.addMono(I.ting(93), kw.sub + 0.25, 0.14); fx.addMono(I.ting(96), kw.sub + 0.45, 0.1); }

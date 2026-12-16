@@ -195,7 +195,7 @@
   };
 
   S.blame = (ctx, t, sc) => {
-    const ta = kw('them', sc.t0 + 0.4), tb = kw('self', ta + 2.0), u = t - sc.t0;
+    const ta = kw('them', sc.t0 + 0.4), tb = kw('bself', ta + 2.0), u = t - sc.t0;
     title(ctx, 'నిందలు...', t, sc.t0 + 0.1, { grad: ['#FF9C8C', '#E23B3B'] });
     const us = WIDE ? [700, 820] : [CX - 220, H * 0.56], them = WIDE ? [1300, 820] : [CX + 240, H * 0.56], s = WIDE ? 3 : 3.2;
     const k = since(t, sc.t0, 0.4), toSelf = since(t, tb, 0.35);
@@ -217,7 +217,7 @@
   };
 
   S.episode = (ctx, t, sc) => {
-    const tl = kw('luck', sc.t0 + 0.8), tr = kw('risk', tl + 1.4), u = t - sc.t0;
+    const tl = kw('eluck', sc.t0 + 0.8), tr = kw('erisk', tl + 1.4), u = t - sc.t0;
     const k = since(t, sc.t0, 0.5);
     rays(ctx, CX, CY, t, { alpha: 0.26 * k });
     pill(ctx, 'ఈ రోజు టాపిక్', CX, WIDE ? 200 : H * 0.24, { size: WIDE ? 32 : 40, alpha: since(t, sc.t0 + 0.2, 0.4) });
