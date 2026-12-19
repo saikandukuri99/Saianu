@@ -1,4 +1,4 @@
-# సరిహద్దుల సంగమం: Godavari, Sabari, Sileru river belt (9:16 documentary reel, 1:29)
+# సరిహద్దుల సంగమం: Godavari, Sabari, Sileru river belt (9:16 documentary reel, 1:28)
 
 **Video:** `Godavari_River_Belt_9x16.mp4` (1080×1920, 30 fps, H.264 + AAC, −14 LUFS, Telugu subtitles burned in)
 **Subtitles:** `Godavari_River_Belt_Telugu.srt`
