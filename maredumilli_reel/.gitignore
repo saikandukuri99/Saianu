@@ -2,3 +2,5 @@ build/chunks/
 build/video_noaudio.mp4
 build/*.log
 build/__pycache__/
+build/chunks2/
+build/video2_noaudio.mp4
