@@ -38,15 +38,17 @@ AMB255 = tuple(int(c * 255) for c in AMBER)
 CYA255 = tuple(int(c * 255) for c in CYAN)
 
 # ------------------------------------------------------------------ timeline
-PLAN = [("S1", 16.0, "m1"), ("S2", 21.5, "m2"), ("S3", 21.5, "m3"), ("S4", 22.5, "m4"),
-        ("S5", 20.0, "m5"), ("S6", 19.0, "m6"), ("S7", 14.5, "m7")]
+# tight timeline: each scene = VO length + 0.65 s (no gaps); S7 keeps ~1.8 s for the end card
+PLAN = [("S1", 12.85, "m1"), ("S2", 16.4, "m2"), ("S3", 16.15, "m3"), ("S4", 17.3, "m4"),
+        ("S5", 15.1, "m5"), ("S6", 14.2, "m6"), ("S7", 12.55, "m7")]
 SCENES = []
 _t = 0.0
 for n, d, vo in PLAN:
     SCENES.append((n, _t, _t + d, vo))
     _t += d
 TOTAL = _t
-VO_OFF = 0.7
+VO_OFF = 0.7   # VO start in scene-internal time
+SHIFT = 0.35   # scene-internal time = local time + SHIFT, so the VO starts 0.35 s into each scene
 XF = 0.4
 
 SUBS_REL = {
@@ -73,7 +75,7 @@ SUBS = []
 for n, st, en, vo in SCENES:
     L = SUBS_REL[vo]
     for (a, txt), (b, _) in zip(L[:-1], L[1:]):
-        SUBS.append((st + VO_OFF + a, st + VO_OFF + b - 0.04, txt))
+        SUBS.append((st + VO_OFF - SHIFT + a, st + VO_OFF - SHIFT + b - 0.04, txt))
 
 # card switches inside scenes (local times) -> soft click
 CARD_SWITCH = {"S1": [7.6], "S2": [8.6], "S4": [8.0], "S6": [], "S5": [], "S3": [7.8], "S7": []}
@@ -1217,7 +1219,7 @@ class Renderer:
 
     def scene_layer(self, idx, t):
         name, st, en, _ = SCENES[idx]
-        lt = t - st
+        lt = t - st + SHIFT
         ctx = cairo.Context(self.surf)
         ctx.set_line_join(cairo.LINE_JOIN_ROUND)
         background(ctx, t)

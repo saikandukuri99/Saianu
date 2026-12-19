@@ -1,21 +1,30 @@
-# మోతుగూడం పవర్ కథ: 2D Editorial Explainer (9:16, 2:15)
+# మోతుగూడం పవర్ కథ: 2D Editorial Explainer (9:16, 1:45)
 
 **Video:** `Mothugudem_Power_Explainer_9x16.mp4` (1080×1920, 30 fps, H.264 + AAC, −14 LUFS, Telugu subtitles burned in)
 **Subtitles:** `Mothugudem_Power_Explainer_Telugu.srt`
 
 Palette: Deep Forest Slate `#162620`, Soft Off-White `#EEF3F0`, Water Cyan `#2A9D8F`, Power Amber `#F4A226`.
 
-| Time | Card | Visual |
-|---|---|---|
-| 0:00–0:16 | 1. Hook | Switch flips with a click, the bulb glows amber; then the hills, the power-house pin, an energy wire to a home, a 2-minute timer ring |
-| 0:16–0:37 | 2. Geography | Eastern Ghats elevation profile with contour lines, forests, the Sileru river drawing in, the Mothugudem pin; then "ఎత్తు = శక్తి" (a big height arrow) and a hydropower gear |
-| 0:37–0:59 | 3. Step 1: water | Clouds and rain, hill streams, the reservoir filling behind the dam, the head arrow, a potential-energy meter |
-| 0:59–1:21 | 4. Step 2: pressure | Penstock with accelerating water and a pressure gauge, then a turbine runner in its spiral casing spinning up; "బరువు + వేగం → రొటేషన్" |
-| 1:21–1:41 | 5. Step 3: generation | Shaft from the turbine to the generator; rotor magnet poles (N/S) rotating inside copper stator coils, glowing field arcs, an AC sine wave, water drop → lightning bolt |
-| 1:41–2:00 | 6. Step 4: transmission | Step-up transformer, a low → high voltage bar, lattice towers with amber power pulses, a substation, city lights, village windows lighting up |
-| 2:00–2:15 | 7. Wrap-up | Hill silhouette with a glowing amber horizon line, ఎత్తు + నీరు + ఇంజనీరింగ్, the title card, a "ఫాలో అవ్వండి" button |
+## v2: cartoon "simple science" style, no gaps (1:45)
+After the first version, two changes:
+1. **No gaps.** Each scene now lasts only as long as its voiceover plus about 0.6 s, so the full film is 1:45 instead of 2:15.
+2. **Visual style changed to match the reference reel.** It is now a bright cartoon world:
+   - Green grass with tufts and a brown soil strip at the bottom.
+   - Outlined, flat-coloured drawings: a red-tile house with blue doors and shutters, bamboo fences, round trees and rolling hills.
+   - Two characters: a woman in a teal saree and an engineer in a yellow helmet.
+   - White label boxes, ✓ icons, a clock, a bulb, a battery and sparkles.
 
-Retention extras: a thin amber **progress bar** across the top (0 → 100%), a step chip at the top of each step card, a 4-step **tracker** at the bottom (నీరు → ప్రెషర్ → ఉత్పత్తి → ప్రయాణం), a whoosh at every scene change and a soft click at every card change, and one idea per card.
+A new mini-shot appears every 2–5 s (26 shots in all). Big white Telugu keyword captions (1–3 words, outlined) sit at about 80% of the frame height and change with the voiceover. There is a thin orange progress bar at the top.
+
+| Scene | Shots |
+|---|---|
+| 1. Hook | Woman switches on the porch bulb ("క్లిక్!") → Mothugudem power house in the hills → woman wonders "కరెంట్ ఎక్కడి నుండి?" → 2-minute clock |
+| 2. Geography | Eastern Ghats forests → Sileru river → cards for hills, forest and river, each ticked → a drop falling from a hill ("ఎత్తు = శక్తి") → engineer with an idea bulb |
+| 3. Step 1: water | Rain clouds and hill streams → reservoir filling behind the dam → height arrow → potential-energy battery charging |
+| 4. Step 2: pressure | Penstock with water rushing down → turbine spinning up in its spiral casing → "మెకానికల్ మ్యాజిక్!" → weight + speed = rotation |
+| 5. Step 3: generation | Generator hall with the turbine shaft → rotor magnets (N/S) spinning inside glowing copper coils → water → current |
+| 6. Step 4: transmission | Transformer with a high-voltage bar → towers carrying pulses to the substation → village homes lighting up at dusk |
+| 7. Wrap-up | Height + water + engineering cards → the whole mini world (dam, penstock, power house, towers, homes) → both characters waving "ఫాలో అవ్వండి!" |
 
 Audio: Telugu voiceover by ElevenLabs ("Ramesh – Telugu Documentary Narrator"); a synthesised ambient explainer score; ElevenLabs sound effects (rain, rushing water + turbine, generator hum).
 
@@ -34,6 +43,6 @@ Script note: in Scene 3 the original line had the Hindi word "तयार"; the
 
 ## Re-render
 ```
-cd build && python3 music.py && python3 mix.py && python3 explainer.py 4
+cd build && python3 music.py && python3 mix.py && python3 cartoon.py 4
 ```
-Then mux with `audio/mix.wav` and encode. The visuals are vector drawings (pycairo) and the Telugu text is set with PIL/raqm; `explainer.py` holds the whole timeline.
+Then mux with `audio/mix.wav` and encode. The visuals are vector drawings (pycairo) and the Telugu text is set with PIL/raqm; `cartoon.py` holds the whole timeline (`explainer.py` is the first, slate-style version and still supplies the scene timing for `music.py`).

@@ -1,16 +1,18 @@
 """Soft modern explainer bed (135 s) + a soft UI click, synthesised with numpy."""
 import wave
 import numpy as np
+import explainer as E
 
 SR = 44100
-DUR = 135.0
+DUR = E.TOTAL
 N = int(SR * DUR)
 t = np.arange(N) / SR
 rng = np.random.default_rng(7)
 BPM = 96
 BEAT = 60 / BPM
 BAR = BEAT * 4
-STARTS = [0, 16, 37.5, 59, 81.5, 101.5, 120.5]
+STARTS = [s[1] for s in E.SCENES]
+S2, S3, S4, S7 = STARTS[1], STARTS[2], STARTS[3], STARTS[6]
 
 
 def mtof(m):
@@ -92,21 +94,21 @@ for k in range(nbeat8):
     tb = k * BEAT / 2
     b = int(tb // BAR)
     bass, ch = PROG[(b // 2) % 4]
-    arp_lvl = level(tb, [(0, 0.0), (15, 0.0), (16.5, 0.5), (37, 0.6), (59, 0.75), (101, 0.9), (120, 0.8), (128, 0.5), (135, 0)])
+    arp_lvl = level(tb, [(0, 0.0), (S2 - 1, 0.0), (S2 + 0.5, 0.5), (S3, 0.6), (S4, 0.75), (STARTS[5], 0.9), (S7, 0.8), (S7 + 8, 0.5), (DUR, 0)])
     if arp_lvl > 0:
         notes = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 12, ch[2] + 12, ch[0] + 24, ch[2] + 12, ch[1] + 12]
         pan = 0.5 + 0.35 * np.sin(k * 0.7)
         add(pluck(mtof(notes[k % 8]), 0.05 * arp_lvl), tb, 2 * (1 - pan), 2 * pan)
-    kl = level(tb, [(0, 0), (37, 0), (38.5, 0.6), (81, 0.8), (120, 0.9), (126, 0.4), (133, 0)])
+    kl = level(tb, [(0, 0), (S3 - 0.5, 0), (S3 + 0.5, 0.6), (STARTS[4], 0.8), (S7, 0.9), (S7 + 6, 0.4), (DUR - 1.5, 0)])
     if kl > 0 and k % 2 == 0:
         add(kick(0.22 * kl), tb)
-    hl = level(tb, [(0, 0), (59, 0), (60, 0.5), (120, 0.7), (126, 0.2), (133, 0)])
+    hl = level(tb, [(0, 0), (S4 - 0.5, 0), (S4 + 0.5, 0.5), (S7, 0.7), (S7 + 6, 0.2), (DUR - 1.5, 0)])
     if hl > 0 and k % 2 == 1:
         add(tick(0.05 * hl), tb, 0.8, 1.2)
 
 # hook: a gentle "switch on" bell at 1.1 s
 for m, d in ((76, 0), (81, 0.08), (88, 0.16)):
-    add(pluck(mtof(m), 0.08, 1.2), 1.1 + d)
+    add(pluck(mtof(m), 0.08, 1.2), 1.05 - E.SHIFT + d)
 # swells into each scene
 for s in STARTS[1:]:
     n = int(SR * 1.2)
@@ -114,9 +116,9 @@ for s in STARTS[1:]:
     add(nz, s - 1.2)
 # final resolve chord
 for m in (57, 64, 69, 72, 76):
-    add(pluck(mtof(m), 0.06, 2.5), 128.5 + (m - 57) * 0.01)
+    add(pluck(mtof(m), 0.06, 2.5), S7 + 7.2 + (m - 57) * 0.01)
 
-master = np.array([level(x, [(0, 0.0), (0.8, 1.0), (131, 1.0), (135, 0.0)]) for x in t[::441]])
+master = np.array([level(x, [(0, 0.0), (0.5, 1.0), (DUR - 2.5, 1.0), (DUR, 0.0)]) for x in t[::441]])
 master = np.repeat(master, 441)[:N]
 L *= master
 R *= master
