@@ -820,7 +820,7 @@ class Scenes:
             ctx.pop_group_to_source()
             ctx.paint_with_alpha(A)
             ov.append((self.tx.get("s4a", "పెన్‌స్టాక్", "label", OFF255, 46), 780, 820, prog(t, vo("S4", 4.2), vo("S4", 4.8)) * A, 1))
-            ov.append((self.tx.get("s4p", "ప్రెషర్ ↑", "head", AMB255, 44), 940, 1040, prog(t, vo("S4", 4.6), vo("S4", 5.2)) * A, 1))
+            ov.append((self.tx.get("s4p", "ప్రెషర్ ↑", "head", AMB255, 44), 900, 1140, prog(t, vo("S4", 4.6), vo("S4", 5.2)) * A, 1))
         if B > 0:
             ctx.push_group()
             cx, cy = 540, 930
@@ -892,7 +892,7 @@ class Scenes:
             ov.append((self.tx.get("s4b", "టర్బైన్", "head", OFF255, 80), 540, 380, B, 1))
             fp = prog(t, vo("S4", 13.5), vo("S4", 14.1))
             ov.append((self.tx.get("s4c", "బరువు + వేగం → రొటేషన్", "head", AMB255, 66), 540, 1420 - 0, fp * 0, 1))
-            ov.append((self.tx.get("s4c2", "బరువు + వేగం → రొటేషన్", "head", AMB255, 62), 540, 470, fp, 1))
+            ov.append((self.tx.get("s4c2", "బరువు + వేగం → రొటేషన్", "head", AMB255, 62), 540, 1340, fp, 1))
         return ov
 
     def S5(self, ctx, t):
