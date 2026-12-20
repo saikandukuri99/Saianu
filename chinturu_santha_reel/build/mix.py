@@ -16,20 +16,22 @@ def inp(p, loop=False):
 
 fmt = "aresample=48000,aformat=channel_layouts=stereo"
 for k, st, en in D.SCENES:
-    i = inp(f"{A}/s{k + 1}.mp3")
+    i = inp(f"{A}/{D.VO_FILES[k]}.mp3")
     ms = int((st + D.LEAD) * 1000)
     F.append(f"[{i}:a]{fmt},adelay={ms}|{ms}[v{k}]")
-F.append("".join(f"[v{k}]" for k in range(6)) + f"amix=inputs=6:normalize=0,apad,atrim=0:{T},asplit=2[vo][sc]")
+F.append("".join(f"[v{k}]" for k in range(7)) + f"amix=inputs=7:normalize=0,apad,atrim=0:{T},asplit=2[vo][sc]")
 i = inp(f"{A}/music.wav")
 F.append(f"[{i}:a]{fmt},volume=0.55[mus]")
 F.append("[mus][sc]sidechaincompress=threshold=0.035:ratio=4:attack=60:release=600[md]")
 labels += ["[vo]", "[md]"]
 S = [s[1] for s in D.SCENES]
-beds = [("sfx_market", 0.0, S[4] + 1.5, 0.26),
-        ("sfx_market", S[2] - 0.5, S[4] + 0.5, 0.16),
+beds = [("sfx_market", 0.0, S[1] + 0.8, 0.26),
+        ("sfx_road", S[1] - 0.3, S[2] + 0.8, 0.30),
+        ("sfx_market", S[2] - 0.2, S[5] + 1.5, 0.26),
+        ("sfx_market", S[3] - 0.5, S[5] + 0.5, 0.16),
         ("sfx_river", 0.0, S[1] + 0.6, 0.10),
-        ("sfx_river", S[4] - 0.4, S[5] + 1.5, 0.32),
-        ("sfx_dusk", S[5] - 0.4, T, 0.34)]
+        ("sfx_river", S[5] - 0.4, S[6] + 1.5, 0.32),
+        ("sfx_dusk", S[6] - 0.4, T, 0.34)]
 for k, (f, a, b, vol) in enumerate(beds):
     i = inp(f"{A}/{f}.mp3", True)
     d = b - a

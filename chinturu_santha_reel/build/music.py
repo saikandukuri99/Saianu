@@ -63,7 +63,7 @@ while t < DUR:
 def shaker(dur=0.09):
     t = np.arange(int(dur * SR)) / SR
     return rng.normal(0, 1, len(t)) * np.exp(-t * 45) * 0.025
-t0, t1 = D.SCENES[1][1] + 1.0, D.SCENES[4][1] - 0.5
+t0, t1 = D.SCENES[2][1] + 1.0, D.SCENES[5][1] - 0.5
 tt = t0
 j = 0
 while tt < t1:
@@ -72,7 +72,7 @@ while tt < t1:
     tt += 0.25
     j += 1
 # final warm swell for the golden-hour close
-st = D.SCENES[5][1] + D.V(4.6)
+st = D.SCENES[6][1] + D.V(4.6)
 add(pad([mtof(m) for m in (55, 59, 62, 67, 71)], DUR - st, 3.0, 2.5) * 1.6, st)
 mx = np.max(np.abs(np.c_[L, R]))
 out = np.c_[L, R] / mx * 0.8

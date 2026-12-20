@@ -14,12 +14,14 @@ from PIL import Image, ImageFilter
 sys.path.insert(0, "/home/user/Saianu/godavari_reel/build")
 from doc import (W, H, FPS, PI, c, mix, cl, prog, eio, qto, src, ell, rr, poly, vgrad, glow, Path, dabs, hill, sky,  # noqa: E402
                  clouds, birds, country_boat, limb, saree_body, bent_woman, TX, label, cached, paint, cam, overlay,
+                 pin, vehicle_top, VCOLS,
                  SKIN, SKIN_D, HAIR, WHITE, CANOPY, MID, _grade_maps)
 
 ROOT = "/home/user/Saianu/chinturu_santha_reel"
 
 # ------------------------------------------------------------------ timeline (VO lengths of s1..s6)
-VO_LEN = [11.47, 10.92, 10.37, 12.20, 9.09, 8.99]
+VO_FILES = ["s1", "s_region", "s2", "s3", "s4", "s5", "s6"]
+VO_LEN = [14.60, 10.84, 10.92, 10.37, 12.20, 9.09, 8.99]
 LEAD, TAIL = 0.25, 0.35
 END_HOLD = 1.6  # closing title breathes after the last line
 SCENES = []
@@ -31,8 +33,10 @@ for _k, _d in enumerate(VO_LEN):
 TOTAL = _t
 
 SENT = [
-    [(0.16, "శబరి నది ఒడ్డున... పచ్చని ప్రాంగణంలో"), (3.12, "చింతూరు సంత మొదలవుతుంది."), (5.12, "నీరు, చెట్లు, వరుసగా పేర్చిన దుకాణాల మధ్య..."),
-     (9.04, "ఈ జాగా ఒక ఊరిలా కనిపిస్తుంది."), (11.47, None)],
+    [(0.30, "శబరి నది ఒడ్డున... పచ్చని ప్రాంగణంలో"), (3.2, "చింతూరు సంత మొదలవుతుంది."), (5.2, "ఈ ప్రాంతంలోనే ఇది ఒక పెద్ద వారపు సంత."),
+     (8.56, "నీరు, చెట్లు, వరుసగా పేర్చిన దుకాణాల మధ్య..."), (12.24, "ఈ జాగా ఒక ఊరిలా కనిపిస్తుంది."), (14.6, None)],
+    [(0.14, "చింతూరు మండలం ఊళ్ల నుంచే కాదు..."), (2.32, "కూనవరం, వి.ఆర్.పురం, ఎటపాక వైపు నుంచీ..."), (5.52, "చాలా మంది ఈ సంతకు వస్తారు."),
+     (7.52, "వారానికి సరిపడా సరుకులు... ఇక్కడే కొనుక్కుని వెళ్తారు."), (10.84, None)],
     [(0.15, "ఉదయం నుంచే చుట్టుపక్కల ఊళ్ల జనం..."), (2.64, "నడకదారుల మీదుగా, ఒడ్డు దిగుతూ సంతలోకి వస్తారు."), (6.16, "చేతుల్లో సంచులు, తలపై బుట్టలు..."),
      (8.76, "ప్రతి ముఖంలో ఒక ప్రయాణం."), (10.92, None)],
     [(0.22, "సంత ప్రాంగణం మధ్యలో ఇరుకైన దారులు,"), (2.96, "ఇరువైపులా సరుకుల కుప్పలు."), (4.84, "నడిచేవాళ్లు, ఆగి చూసేవాళ్లు, బేరం ఆడేవాళ్లతో..."),
@@ -979,8 +983,8 @@ def shot1(ctx, u, d, ov):
     country_boat(ctx, bx, by, 0.22, 1, u, people=[(0.1, c("F2F2EE"))], sacks=1, wake=0.4)
     birds(ctx, u, 5, 300, 330, s=0.8)
     ctx.restore()
-    label(ov, "శబరి నది", 230, 900, u, V(0.5), V(5.2))
-    label(ov, "చింతూరు సంత", 640, 560, u, V(3.1), V(11.0))
+    label(ov, "శబరి నది", 230, 900, u, V(0.5), V(6.0))
+    label(ov, "చింతూరు సంత", 640, 560, u, V(3.2), V(14.3))
 
 
 # ------------------------------------------------------------------ SCENE 6: golden-hour closing
@@ -1005,6 +1009,180 @@ def shot6(ctx, u, d, ov):
         ov.append((TX.title("చింతూరు సంత", 104), 540, 250 + 18 * (1 - a), a, 1.0))
         ov.append((TX.label("శబరి నది ఒడ్డున  వారపు సంత", 36), 540, 365, eio(prog(u, V(5.6), V(5.6) + 0.8)), 1.0))
 
+
+# ================================================================== SCENE 1b: where the people come from (terrain map)
+PC = (640, 640)                       # Chinturu (east bank)
+PK = (670, 1200)                      # Kunavaram (Sabari meets Godavari)
+PV = (900, 1320)                      # V.R. Puram (down the Godavari)
+PY = (205, 960)                       # Yetapaka (up the Godavari)
+SAB = Path([(800, -80), (700, 250), (610, 470), (560, 640), (510, 850), (520, 1020), (575, 1150), (575, 1270)], 46, 92)
+GOD = Path([(-120, 950), (120, 1050), (330, 1130), (575, 1270), (800, 1390), (1000, 1500), (1220, 1630)], 150, 210)
+RD_K = Path([(PK[0] + 6, PK[1] - 16), (690, 1060), (640, 900), (645, 760), (PC[0] + 8, PC[1] + 22)], 10, 10)
+RD_V = Path([(PV[0], PV[1] - 20), (870, 1120), (790, 920), (710, 760), (PC[0] + 34, PC[1] + 10)], 10, 10)
+RD_Y = Path([(PY[0] + 16, PY[1] - 18), (330, 840), (450, 770), (545, 728), (PC[0] - 18, PC[1] + 16)], 10, 10)
+VILL = [(420, 520), (780, 470), (790, 800), (400, 680), (560, 360), (880, 620), (300, 760)]
+
+
+def bgR(ctx, rng):
+    ctx.rectangle(0, 0, W, H)
+    ctx.set_source(vgrad(ctx, 0, H, [(0, c("4E7E44")), (1, c("3E6E3A"))]))
+    ctx.fill()
+    # forested hills: soft ridges with light from the upper-left
+    for _ in range(26):
+        x, y = rng.uniform(-100, W + 100), rng.uniform(-100, H + 100)
+        rx, ry = rng.uniform(140, 320), rng.uniform(80, 180)
+        g = cairo.RadialGradient(x - rx * 0.3, y - ry * 0.4, 5, x, y, rx)
+        g.add_color_stop_rgba(0, *c("8FB86A"), 0.55)
+        g.add_color_stop_rgba(0.6, *c("4E7E44"), 0.2)
+        g.add_color_stop_rgba(1, *c("2A4E2A"), 0.0)
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.scale(1, ry / rx)
+        ctx.translate(-x, -y)
+        ctx.set_source(g)
+        ctx.arc(x, y, rx, 0, 2 * PI)
+        ctx.fill()
+        ctx.restore()
+    dabs(ctx, rng, 6500, (-40, W + 40), lambda x: (-40, H + 40), lambda y: 7, CANOPY, light=0.35, shade=0.3)
+    # fields / clearings around villages
+    for vx, vy in VILL + [PK, PV, PY, PC]:
+        for _ in range(6):
+            ctx.save()
+            ctx.translate(vx + rng.uniform(-80, 80), vy + rng.uniform(-50, 50))
+            ctx.rotate(rng.uniform(0, PI))
+            rr(ctx, -rng.uniform(25, 55), -rng.uniform(15, 30), rng.uniform(50, 110), rng.uniform(30, 60), 8)
+            src(ctx, [c("A9C46E"), c("C9C07A"), c("8EB45A")][rng.integers(0, 3)], 0.55)
+            ctx.fill()
+            ctx.restore()
+    # rivers with sand banks
+    for P, k in ((GOD, 1.0), (SAB, 1.0)):
+        P.poly(ctx, 1.35)
+        src(ctx, c("D6C49A"))
+        ctx.fill()
+    for P in (GOD, SAB):
+        P.poly(ctx)
+        ctx.set_source(vgrad(ctx, 0, H, [(0, c("6FB0B0")), (1, c("3E8E94"))]))
+        ctx.fill()
+        for _ in range(140):
+            f = rng.uniform()
+            p, t, n, w = P.at(f)
+            o = rng.uniform(-0.35, 0.35) * w
+            ctx.move_to(p[0] + n[0] * o - t[0] * 12, p[1] + n[1] * o - t[1] * 12)
+            ctx.line_to(p[0] + n[0] * o + t[0] * 12, p[1] + n[1] * o + t[1] * 12)
+            src(ctx, WHITE, 0.22)
+            ctx.set_line_width(1.6)
+            ctx.stroke()
+    # village roads
+    for vx, vy in VILL:
+        ctx.move_to(vx, vy)
+        qto(ctx, (vx + PC[0]) / 2 + 30, (vy + PC[1]) / 2, *PC)
+        src(ctx, c("D9C29A"), 0.8)
+        ctx.set_line_width(4)
+        ctx.stroke()
+    for P in (RD_K, RD_V, RD_Y):
+        P.line(ctx)
+        src(ctx, c("6E5A40"), 0.6)
+        ctx.set_line_width(13)
+        ctx.stroke()
+        P.line(ctx)
+        src(ctx, c("E3CFA6"))
+        ctx.set_line_width(9)
+        ctx.stroke()
+    # small bridge where the Yetapaka road crosses the Sabari
+    ctx.save()
+    ctx.translate(548, 726)
+    ctx.rotate(-0.42)
+    ctx.rectangle(-70, -8, 140, 16)
+    src(ctx, c("000000"), 0.3)
+    ctx.fill()
+    ctx.rectangle(-70, -11, 140, 16)
+    src(ctx, c("D9D9D2"))
+    ctx.fill()
+    ctx.restore()
+    # settlements: clusters of roofs
+    for (vx, vy), big in [(p, False) for p in VILL] + [(PK, True), (PV, True), (PY, True), (PC, True)]:
+        for _ in range(26 if big else 9):
+            x, y = vx + rng.normal(0, 34 if big else 16), vy + rng.normal(0, 26 if big else 12)
+            w = rng.uniform(8, 15)
+            ctx.rectangle(x - w / 2 + 2, y - w * 0.35 + 3, w, w * 0.7)
+            ctx.set_source_rgba(0, 0, 0, 0.3)
+            ctx.fill()
+            ctx.rectangle(x - w / 2, y - w * 0.35, w, w * 0.7)
+            src(ctx, [c("C9644A"), c("B0A08A"), c("D9D2C0"), c("8E7A5A")][rng.integers(0, 4)])
+            ctx.fill()
+    # the santha grounds: colourful tarp specks beside Chinturu on the river bank
+    for _ in range(70):
+        x, y = PC[0] - 34 + rng.uniform(-6, 30), PC[1] - 60 + rng.uniform(0, 110)
+        ctx.rectangle(x, y, 9, 6)
+        src(ctx, TARPS[rng.integers(0, len(TARPS))])
+        ctx.fill()
+
+
+def _m2s(x, y, z, cx, cy):
+    return W / 2 + z * (x - cx), H / 2 + z * (y - cy)
+
+
+def flow(ctx, P, u, t0, col):
+    """road lights up and pulses toward Chinturu"""
+    a = prog(u, t0, t0 + 0.6)
+    if a <= 0:
+        return
+    f1 = eio(prog(u, t0, t0 + 1.4))
+    if P.line(ctx, 0, f1):
+        src(ctx, col, 0.85 * a)
+        ctx.set_line_width(7)
+        ctx.stroke()
+    for k in range(6):
+        f = ((u - t0) * 0.22 + k / 6) % 1.0
+        if f > f1:
+            continue
+        p = P.at(f)[0]
+        glow(ctx, p[0], p[1], 16, col, 0.8 * a)
+
+
+def shotR(ctx, u, d, ov):
+    k = eio(prog(u, 0, V(2.6)))
+    z = 1.32 - 0.32 * k + 0.03 * eio(u / d)
+    cx, cy = 600 - 60 * k, 700 + 260 * k
+    ctx.save()
+    cam(ctx, z, cx, cy)
+    paint(ctx, cached("bgR", bgR))
+    # village spokes glow first (Chinturu mandal)
+    a = prog(u, V(0.2), V(1.0))
+    for vx, vy in VILL:
+        if a > 0:
+            glow(ctx, vx, vy, 34, AMB, 0.55 * a)
+            ctx.arc(vx, vy, 6, 0, 2 * PI)
+            src(ctx, WHITE, a)
+            ctx.fill()
+    flow(ctx, RD_K, u, V(2.32), AMB)
+    flow(ctx, RD_V, u, V(3.12), AMB)
+    flow(ctx, RD_Y, u, V(4.0), AMB)
+    # traffic heading to the santha: autos, buses, bikes, a tractor-trolley
+    rng = RNG(77)
+    for P, t0 in ((RD_K, 0.0), (RD_V, 0.0), (RD_Y, 0.0)):
+        for j in range(5):
+            kind = ["auto", "bus", "bike", "auto", "truck"][j]
+            f = (rng.uniform() + u * (0.035 if kind != "bike" else 0.05)) % 1.0
+            p, t, n, w = P.at(f)
+            vehicle_top(ctx, p[0] + n[0] * 3, p[1] + n[1] * 3, math.atan2(t[1], t[0]), kind,
+                        VCOLS[rng.integers(0, len(VCOLS))] if kind != "auto" else c("E8C83A"), 0.55)
+    pin(ctx, PC[0], PC[1], u, 0.05)
+    for P_, t0 in ((PK, V(2.32)), (PV, V(3.12)), (PY, V(4.0))):
+        pin(ctx, P_[0], P_[1], u, t0)
+    ctx.restore()
+    for name, (x, y), t0, dx, dy in (("చింతూరు సంత", PC, 0.1, 0, -70), ("చింతూరు మండలం", (430, 520), V(0.25), 0, -60),
+                                      ("కూనవరం", PK, V(2.32), -120, 30), ("వి.ఆర్.పురం", PV, V(3.12), 30, 66),
+                                      ("ఎటపాక", PY, V(4.0), 50, 64)):
+        sx, sy = _m2s(x, y, z, cx, cy)
+        label(ov, name, sx + dx, sy + dy, u, t0, V(10.6) if t0 > 0.2 else V(10.6))
+    sx, sy = _m2s(400, 940, z, cx, cy)
+    label(ov, "శబరి", sx, sy, u, V(5.6), V(10.6), size=32)
+    sx, sy = _m2s(300, 1240, z, cx, cy)
+    label(ov, "గోదావరి", sx, sy, u, V(5.9), V(10.6), size=32)
+
+
+AMB = c("F4A226")
 
 # ================================================================== SCENE 2: arrival footpath down the bank
 P2 = Path([(925, 690), (860, 800), (700, 930), (640, 1080), (730, 1240), (590, 1440), (360, 1660), (160, 1990)], 24, 380)
@@ -1889,7 +2067,7 @@ def shot5(ctx, u, d, ov):
     label(ov, "శబరి నది", 300, 860, u, V(0.6), V(5.0))
 
 
-SHOTS = [shot1, shot2, shot3, shot4, shot5, shot6]
+SHOTS = [shot1, shotR, shot2, shot3, shot4, shot5, shot6]
 XF = 0.2
 
 
