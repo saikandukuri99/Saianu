@@ -1,0 +1,4 @@
+out/*
+!out/*.mp4
+!out/*.srt
+out/video.mp4
