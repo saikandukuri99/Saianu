@@ -21,4 +21,5 @@ if __name__=='__main__':
             n=lambda k:load(f'{src}/{s}_{k:04d}.png'); T=n(i); P=lambda q:round(float(10*np.log10(255**2/((q-T)**2).mean())),1); print(s,i,'interp PSNR',P(mid(n(i-1),n(i+1))),'| plain blend',P((n(i-1)+n(i+1))/2),'| hold',P(n(i-1)))
         sys.exit()
     os.makedirs(dst,exist_ok=True); D=dict(s1=120,s2=120,s3=60,s4=60,s5=120,s6=180)
+    if len(sys.argv)>3: D={k:D[k] for k in sys.argv[3].split(',')}
     Pool(4).map(job,[(src,dst,s,i) for s,k in D.items() for i in range(k)])

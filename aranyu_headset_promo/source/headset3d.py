@@ -221,15 +221,29 @@ def pose(shot,t,G,cam,L,base):
         R.rotation_euler=(math.radians(5),math.radians(7),math.radians(a)); R.location.z=.022*math.sin(2*pi*t/4)
         cd.lens=70; aim(cam,(0,-7.5,.8),(0,0,.49)); cam.data.shift_x=-.20; cd.dof.focus_distance=7.0; cd.dof.aperture_fstop=4
     if shot!='s6': cd.shift_x=0
+    if REEL: reel(shot,t,u,G,cam,cd)
+
+REEL=False
+def reel(shot,t,u,G,cam,cd):
+    """9:16 camera framing; the product animation itself is unchanged"""
+    if shot=='s1':
+        cd.lens=92; aim(cam,(lerp(-.25,.12,u),-3.1,lerp(.36,.22,u)),(lerp(.33,.43,u),-.55,lerp(-.02,-.07,u)),math.radians(lerp(-7,0,u)))
+    elif shot=='s3':
+        cd.lens=100; aim(cam,(lerp(.12,-.05,u),-3.0,.30),(lerp(.53,.49,u),.45,lerp(-.15,-.12,u)),math.radians(4))
+    elif shot=='s4':
+        cd.lens=74; aim(cam,(lerp(-.1,.3,u),-3.2,1.65),(lerp(.36,.30,u),-.1,lerp(.80,.86,u)),math.radians(-6))
+    elif shot=='s5':
+        c=G['root'].rotation_euler[2]; tgt=Vector((.74*math.cos(c),.74*math.sin(c),-.02)); cd.lens=55
+        aim(cam,(tgt.x+lerp(-.2,.15,u),-4.3,.62),tgt,math.radians(lerp(-84,-72,u)))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('shot');ap.add_argument('a',type=int);ap.add_argument('b',type=int);ap.add_argument('out')
-    ap.add_argument('--w',type=int,default=1280);ap.add_argument('--spp',type=int,default=40);ap.add_argument('--step',type=int,default=1);ap.add_argument('--blend');ap.add_argument('--fps',type=int,default=30)
-    A=ap.parse_args(); G=build(); S=bpy.context.scene; L=studio(S); base={k:o.data.energy for k,o in L.items()}
+    ap.add_argument('--w',type=int,default=1280);ap.add_argument('--spp',type=int,default=40);ap.add_argument('--step',type=int,default=1);ap.add_argument('--reel',action='store_true');ap.add_argument('--blend');ap.add_argument('--fps',type=int,default=30)
+    A=ap.parse_args(); REEL=A.reel; G=build(); S=bpy.context.scene; L=studio(S); base={k:o.data.energy for k,o in L.items()}
     cam=bpy.data.objects.new('Cam',bpy.data.cameras.new('Cam')); S.collection.objects.link(cam); S.camera=cam
     S.render.engine='CYCLES'; C=S.cycles; C.device='CPU'; C.samples=A.spp; C.use_adaptive_sampling=True; C.adaptive_threshold=.03
     C.use_denoising=True; C.denoiser='OPENIMAGEDENOISE'; C.max_bounces=5; C.diffuse_bounces=2; C.glossy_bounces=4; C.caustics_reflective=False; C.caustics_refractive=False; C.sample_clamp_indirect=4
-    S.render.use_persistent_data=True; S.render.film_transparent=True; S.render.resolution_x=A.w; S.render.resolution_y=A.w*9//16; S.render.resolution_percentage=100
+    S.render.use_persistent_data=True; S.render.film_transparent=True; S.render.resolution_x=A.w; S.render.resolution_y=A.w*16//9 if A.reel else A.w*9//16; S.render.resolution_percentage=100
     S.render.image_settings.file_format='PNG'; S.render.image_settings.color_mode='RGBA'; S.render.image_settings.compression=30
     S.view_settings.view_transform='AgX'
     try: S.view_settings.look='AgX - Medium High Contrast'
