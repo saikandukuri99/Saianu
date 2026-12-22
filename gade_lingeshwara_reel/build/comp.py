@@ -128,10 +128,12 @@ _VIG = (1 - 0.42 * (((_XX - W / 2) / (W * 0.62)) ** 2 + ((_YY - H * 0.48) / (H *
 
 
 # ------------------------------------------------------------------ 2.5D camera move
-def warp(shot, mv, p):
+def warp(shot, mv, p, rgb=None, t=0.0):
     z = mv.get("z0", 1.0) + (mv.get("z1", 1.0) - mv.get("z0", 1.0)) * p
-    panx = mv.get("px", 0.0) * (p - 0.5) * W
-    pany = mv.get("py", 0.0) * (p - 0.5) * H
+    # camera move + gentle hand-held drift
+    panx = mv.get("px", 0.0) * (p - 0.5) * W + 5.0 * math.sin(t * 0.9 + 1.3) + 2.5 * math.sin(t * 2.3)
+    pany = mv.get("py", 0.0) * (p - 0.5) * H + 4.0 * math.sin(t * 0.7) + 2.0 * math.sin(t * 1.9 + 0.5)
+    z = z * (1.0 + 0.006 * math.sin(t * 0.5))
     par = mv.get("par", 0.8)
     cx, cy = W / 2, H / 2
     ux, uy = _XX - cx - panx, _YY - cy - pany
@@ -144,7 +146,7 @@ def warp(shot, mv, p):
     shift = par * 0.35 * rel
     mx = cx + (ux - panx * shift) / S
     my = cy + (uy - pany * shift) / S
-    out = cv2.remap(shot.rgb, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    out = cv2.remap(shot.rgb if rgb is None else rgb, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
     def fwd(px_, py_, d):
         r = float(np.clip(shot.dref / max(d, 1e-3) - 1.0, -0.6, 1.5))
@@ -270,6 +272,18 @@ def smoke(img, x0, y0, t, amt=0.22):
     return img * (1 - amt * mask[..., None]) + amt * mask[..., None] * np.array([0.75, 0.72, 0.7], np.float32)
 
 
+def zoom_blur(img, amt):
+    if amt <= 0.002:
+        return img
+    acc = np.zeros_like(img)
+    n = 8
+    for k in range(n):
+        s = 1 + amt * k / n
+        M = np.float32([[s, 0, W / 2 * (1 - s)], [0, s, H / 2 * (1 - s)]])
+        acc += cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    return acc / n
+
+
 def light_leak(img, k, side=0):
     if k <= 0:
         return img
@@ -349,7 +363,7 @@ def pill(text, size=40, dot=GOLD, bg=(14, 18, 16, 185)):
     return np.asarray(im, np.float32) / 255
 
 
-def blit(img, spr, cx, cy, op=1.0, scale=1.0, anchor="c", reveal=None):
+def blit(img, spr, cx, cy, op=1.0, scale=1.0, anchor="c", reveal=None, sweep=None):
     if op <= 0.003:
         return img
     s = spr
@@ -366,7 +380,13 @@ def blit(img, spr, cx, cy, op=1.0, scale=1.0, anchor="c", reveal=None):
     if reveal is not None:  # soft left-to-right wipe
         xs = (np.arange(xa, xb, dtype=np.float32) - x0) / w
         a = a * np.clip((reveal * 1.25 - xs) / 0.25, 0, 1)[None, :, None]
-    img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - a) + sub[..., :3] * a
+    col = sub[..., :3]
+    if sweep is not None:  # diagonal light sweep (0..1 across the sprite)
+        yy, xx = np.mgrid[ya - y0:yb - y0, xa - x0:xb - x0].astype(np.float32)
+        u = (xx + 0.5 * yy) / (w + 0.5 * h)
+        band = np.exp(-((u - sweep) / 0.06) ** 2)[..., None]
+        col = np.clip(col + band * 0.8 * (sub[..., 3:4] > 0.5), 0, 1)
+    img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - a) + col * a
     return img
 
 
@@ -386,7 +406,7 @@ def overlays(img, t):
         elif kind == "big":
             p = eout(prog(lt, 0, 0.6))
             spr = text_sprite(text, F_HEAD, 92, glow=(255, 170, 60, 0.85), grad=((255, 236, 190), (255, 178, 70)))
-            img = blit(img, spr, W / 2, 330, op=p * out, scale=1.08 - 0.08 * p)
+            img = blit(img, spr, W / 2, 330, op=p * out, scale=1.08 - 0.08 * p, sweep=(lt - 0.5) / 1.0 if 0.5 < lt < 1.7 else None)
             # measuring gauge (motion graphic): vertical bar growing to 16 ft
             g = eio(prog(lt, 0.1, 1.4)) * out
             if g > 0:
@@ -403,9 +423,22 @@ def overlays(img, t):
         elif kind == "title":
             p = prog(lt, 0.0, 1.3)
             spr = text_sprite(text, F_HEAD, 96, glow=(255, 150, 40, 0.9), grad=((255, 240, 200), (255, 172, 60)))
-            img = blit(img, spr, W / 2, 330, op=out, reveal=eio(p), scale=1.0 + 0.02 * prog(lt, 0, 5))
+            img = blit(img, spr, W / 2, 330, op=out, reveal=eio(p), scale=1.0 + 0.02 * prog(lt, 0, 5),
+                       sweep=(lt - 1.3) / 1.2 if 1.3 < lt < 2.8 else None)
             sub = pill("ఛట్టి గ్రామం", 40)
             img = blit(img, sub, W / 2, 445, op=out * eout(prog(lt, 0.9, 1.5)))
+        elif kind == "hook":
+            # kinetic words: each word pops in (scale + blur-free overshoot)
+            words_ = text.split("|")
+            for k, wd in enumerate(words_):
+                tk = lt - k * 0.55
+                if tk < 0:
+                    continue
+                q = prog(tk, 0, 0.35)
+                sc_ = 1.0 + 0.35 * (1 - eout(q)) - 0.05 * math.sin(q * math.pi)
+                spr = text_sprite(wd, F_HEAD, 104 if k == 0 else 80, glow=(255, 150, 40, 0.8),
+                                  grad=((255, 244, 210), (255, 180, 70)) if k == 0 else None)
+                img = blit(img, spr, W / 2, 300 + k * 118, op=eout(q) * out, scale=sc_)
         elif kind == "states":
             p = eout(prog(lt, 0, 0.5))
             hd = text_sprite(text, F_HEAD, 78, glow=(255, 150, 40, 0.8), grad=((255, 240, 200), (255, 172, 60)))
@@ -416,7 +449,7 @@ def overlays(img, t):
         elif kind == "end":
             p = prog(lt, 0.0, 1.4)
             spr = text_sprite(text, F_HEAD, 84, glow=(255, 150, 40, 0.9), grad=((255, 240, 200), (255, 172, 60)))
-            img = blit(img, spr, W / 2, 300, op=1.0, reveal=eio(p))
+            img = blit(img, spr, W / 2, 300, op=1.0, reveal=eio(p), sweep=(lt - 1.4) / 1.2 if 1.4 < lt < 2.9 else None)
             s2 = text_sprite("ఛట్టి గ్రామం • మహా శివరాత్రి జాతర", F_SUB, 40, shadow=0.8)
             img = blit(img, s2, W / 2, 400, op=eout(prog(lt, 0.8, 1.4)))
             q = eout(prog(lt, 1.6, 2.1))
@@ -453,11 +486,64 @@ SCENE_EDGES = TL.SCENES[1:]
 XF = 0.16  # half cross-dissolve
 
 
+ANIM_FPS = 12
+ANIM_PRE = 0.25
+
+
+@lru_cache(maxsize=8)
+def people_frame(d, f):
+    fp = f"{d}/f{f:04d}.exr"
+    if not os.path.exists(fp) or not os.path.exists(fp[:-4] + "_z.exr"):
+        return None
+    a = np.nan_to_num(_read_exr(fp), nan=0.0)
+    z = np.nan_to_num(_read_exr(fp[:-4] + "_z.exr")[..., 0], nan=1e4)
+    a = _cover(a, cv2.INTER_LINEAR)
+    z = _cover(z, cv2.INTER_NEAREST)
+    a[..., 3] = np.clip(a[..., 3], 0, 1)
+    a[..., :3] = np.clip(a[..., :3], 0, 500)
+    z[a[..., 3] < 0.02] = 1e4
+    return np.dstack([a, z]).astype(np.float32)
+
+
+@lru_cache(maxsize=64)
+def _nframes(d):
+    return len([f for f in os.listdir(d) if f.endswith(".exr") and not f.endswith("_z.exr")])
+
+
+def people_layer(i, t, sh):
+    t0, t1, name, mv = TABLE[i]
+    k = sum(1 for j in range(i) if TABLE[j][2] == name)
+    d = f"{TL.REN}/anim/{name}_{k}"
+    if not os.path.isdir(d) or _nframes(d) == 0:
+        return None
+    x = float(np.clip((t - (t0 - ANIM_PRE)) * ANIM_FPS, 0, _nframes(d) - 1))
+    f0 = int(math.floor(x))
+    w = x - f0
+    a = people_frame(d, f0)
+    if a is None:
+        return None
+    b = people_frame(d, f0 + 1) if w > 0.02 else None
+    if b is not None:
+        z = np.minimum(a[..., 4], b[..., 4])
+        a = a * (1 - w) + b * w
+        a[..., 4] = z
+    # occlusion by the static background (depth test)
+    occ = sh.dep < a[..., 4] * 0.97 - 0.05
+    alpha = a[..., 3] * (~occ)
+    alpha = cv2.GaussianBlur(alpha, (0, 0), 0.7)
+    return a[..., :3] * (alpha / np.maximum(a[..., 3], 1e-4))[..., None], alpha
+
+
 def shot_frame(i, t):
     t0, t1, name, mv = TABLE[i]
     sh = get_shot(name, mv["g"])
     p = eio(prog(t, t0 - XF, t1 + XF)) * 0.85 + 0.15 * prog(t, t0 - XF, t1 + XF)
-    img, fwd, z = warp(sh, mv, p)
+    pl = people_layer(i, t, sh)
+    rgb = None
+    if pl is not None:
+        prgb, pa = pl
+        rgb = sh.rgb * (1 - pa[..., None]) + prgb
+    img, fwd, z = warp(sh, mv, p, rgb, t)
     img = img * sh.expo * 2.0 ** mv.get("ev", 0.0)
     if mv["g"] in ("lamp", "warm", "gold", "earth", "night"):
         img = glows(img, sh, fwd, t, "night" if mv["g"] == "night" else "lamp")
@@ -487,6 +573,8 @@ def frame(t):
         img = shot_frame(i, t) * (1 - k) + shot_frame(j, t) * k
     for e_i, e in enumerate(SCENE_EDGES):
         d = abs(t - e)
+        if d < 0.3:
+            img = zoom_blur(img, (1 - d / 0.3) ** 1.5 * 0.09)
         if d < 0.45:
             img = light_leak(img, (1 - d / 0.45) ** 2 * 0.55, side=e_i % 2)
     img = img * _VIG

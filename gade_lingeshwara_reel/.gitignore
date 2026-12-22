@@ -4,3 +4,5 @@ build/*.log
 build/__pycache__/
 renders/*.exr
 renders/*.png
+logs_*.txt
+renders/anim/
