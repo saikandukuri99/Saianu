@@ -100,7 +100,9 @@
   // master edit
   var M = proj.items.addComp("ARANYU_PROMO_MASTER", W, H, 1, DUR, FPS), all = [s1, s2, s3, s4, s5, s6], at = [0, 4, 8, 10, 12, 16], l;
   M.motionBlur = true;
-  for (var i = 0; i < 6; i++) { l = M.layers.add(all[i].c); l.startTime = at[i]; l.motionBlur = true; }
+  for (var i = 0; i < 6; i++) { l = M.layers.add(all[i].c); l.startTime = at[i]; l.motionBlur = true;
+    if (i === 4) { l.timeRemapEnabled = true; var tr = l.property("ADBE Time Remapping"); tr.setValueAtTime(4 - 1 / FPS + 12, 4 - 1 / FPS); tr.removeKey(tr.numKeys); l.outPoint = 16.7; } // hold last frame under the wipe
+  }
   M.layers.addSolid([0.03, 0.11, 0.09], "Base", W, H, 1).moveToEnd();
   // circular wipe into the offer
   var off = M.layer("S6 Offer"), mk = off.property("ADBE Mask Parade").addProperty("ADBE Mask Atom"), o = new Shape(), r = 60, q = r * 0.5523, cx = 1344, cy = 540;

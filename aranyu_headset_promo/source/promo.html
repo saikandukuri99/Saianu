@@ -90,7 +90,7 @@ window.seek=async(f,dir)=>{DIR=dir;const t=f/30;X.setTransform(1,0,0,1,0,0);X.gl
   await scene(X,s[0],t,await get(s[0],n));
   // circular wipe s5 -> s6 : light world opens from behind the product
   const w=(t-16)/.62;if(s[0]=='s6'&&w<1){A.save();A.fillStyle='#04100d';A.fillRect(0,0,W,H);await scene(A,'s6',t,await get('s6',n));A.restore();
-    X.clearRect(0,0,W,H);bgDark(X,t,{x:.5,y:.46,a:.75});const r=lerp(0,1500,io(.12+w*.88));X.save();X.beginPath();X.arc(W*.7,H*.5,r,0,TAU);X.clip();X.drawImage(A.canvas,0,0);X.restore();
+    X.clearRect(0,0,W,H);await scene(X,'s5',16-1/30,await get('s5',119));const r=lerp(0,1500,io(.12+w*.88));X.save();X.beginPath();X.arc(W*.7,H*.5,r,0,TAU);X.clip();X.drawImage(A.canvas,0,0);X.restore();
     X.save();X.strokeStyle='#ffdfb3';X.globalAlpha=1-w;X.lineWidth=26*(1-w)+2;X.filter='blur(6px)';X.beginPath();X.arc(W*.7,H*.5,r,0,TAU);X.stroke();X.restore()}
   // light sweeps on the beat cuts
   for(const c0 of [8,10,12]){const q=(t-c0+.2)/.5;if(q>0&&q<1){X.save();X.globalCompositeOperation='screen';X.translate(lerp(-500,W+500,io(q)),H/2);X.rotate(.32);X.filter='blur(38px)';const a=Math.sin(q*Math.PI);X.globalAlpha=a*.85;const k=X.createLinearGradient(-240,0,240,0);k.addColorStop(0,'#0000');k.addColorStop(.5,'#ffd9a6');k.addColorStop(1,'#0000');X.fillStyle=k;X.fillRect(-240,-1100,480,2200);X.restore()}}
@@ -99,6 +99,6 @@ window.seek=async(f,dir)=>{DIR=dir;const t=f/30;X.setTransform(1,0,0,1,0,0);X.gl
   if(s[0]!='s6'){const v=X.createRadialGradient(W/2,H/2,H*.55,W/2,H/2,W*.62);v.addColorStop(0,'#0000');v.addColorStop(1,'rgba(0,0,0,.5)');X.fillStyle=v;X.fillRect(0,0,W,H)}
   X.save();X.globalCompositeOperation='overlay';X.globalAlpha=.055;X.fillStyle=X.createPattern(grain[f%6],'repeat');X.translate(-(f*61%256),-(f*97%256));X.fillRect(0,0,W+256,H+256);X.restore();
   const k=t<.6?1-t/.6:t>3.87&&t<4?.9*io((t-3.87)/.12):0;if(k>0){X.fillStyle=`rgba(0,0,0,${k})`;X.fillRect(0,0,W,H)}
-  for(const q in cache)if(!q.startsWith(s[0])||Math.abs(+q.slice(3,7)-n)>4)delete cache[q];
+  for(const q in cache)if((!q.startsWith(s[0])&&!(s[0]=='s6'&&q=='s5_0119.png'))||(q!='s5_0119.png'&&Math.abs(+q.slice(3,7)-n)>4))delete cache[q];
 }
 </script>
