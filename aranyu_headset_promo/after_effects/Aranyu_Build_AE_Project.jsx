@@ -74,7 +74,7 @@
   var s2 = shot("S2 Hero", 4, "s2.mov", false, [960, 500]);
   var big = type(s2.c, "ARANYU", 960, 712, 415, CHAMP, DISPLAY, 0.0, 3.55, C, 20); if (s2.h) big.moveAfter(s2.h);
   if (s2.h) { var k = W / s2.h.source.width * 100; keys(xf(s2.h, "ADBE Scale"), [[0, [k * 1.1, k * 1.1]], [0.9, [k, k]]]); }
-  type(s2.c, "The headset, reborn.", 1790, 985, 58, CREAM, DISPLAY, 1.2, 3.5, R);
+  type(s2.c, "The headset, reborn.", 1790, 1030, 50, CREAM, DISPLAY, 1.2, 3.5, R);
 
   var s3 = shot("S3 Cushion", 2, "s3.mov", false, [770, 430]);
   type(s3.c, "Soft", 505, 505, 146, CREAM, DISPLAY, 0.05, 1.6, L); type(s3.c, "all day.", 505, 655, 146, CREAM, DISPLAY, 0.25, 1.6, L);
