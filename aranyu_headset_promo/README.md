@@ -5,6 +5,7 @@
 | Path | What it is |
 |---|---|
 | `Aranyu_Headset_Promo_1080p.mp4` | The finished video |
+| `Aranyu_Headset_Reel_1080x1920.mp4` | Vertical version for Reels, Shorts and WhatsApp Status |
 | `illustrator/Aranyu_brand_artwork.ai` | Four artboards: light logo, dark logo, palette and type, offer poster. PDF-compatible, text outlined. The same artboards are also separate `.svg` files |
 | `after_effects/Aranyu_Build_AE_Project.jsx` | Script that builds the editable After Effects project |
 | `after_effects/footage/` | 3D headset shots with transparent background (ProRes 4444), and the music |
