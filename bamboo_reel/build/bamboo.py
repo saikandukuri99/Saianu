@@ -68,13 +68,19 @@ def _subs():
             line.append(w)
             txt = " ".join(line)
             nxt = ws[i + 1][1]
-            end_p = w.endswith((".", ",", "?", "!", "...", "…"))
-            if (end_p and len(txt) >= 14) or len(txt) >= 26 or ws[i + 1][0] == "END":
-                subs.append([VO_AT[k] + st, VO_AT[k] + nxt, txt.replace("...", "…")])
+            sent = w.endswith((".", "?", "!", "...", "…"))
+            comma = w.endswith(",")
+            if sent or (comma and len(txt) >= 14) or len(txt) >= 22 or ws[i + 1][0] == "END":
+                txt = txt.replace("...", "…")
+                if subs and len(txt) < 10 and subs[-1][3] == k and len(subs[-1][2]) + len(txt) <= 42:
+                    subs[-1][1] = VO_AT[k] + nxt
+                    subs[-1][2] += " " + txt
+                else:
+                    subs.append([VO_AT[k] + st, VO_AT[k] + nxt, txt, k])
                 line, st = [], None
     for i in range(len(subs) - 1):
         subs[i][1] = min(subs[i][1] + 0.25, subs[i + 1][0] - 0.04)
-    return subs
+    return [s_[:3] for s_ in subs]
 
 
 SUBS = _subs()
@@ -189,6 +195,8 @@ def sprite_sub(text):
     g = ImageDraw.Draw(im)
     g.rounded_rectangle((6, 6, w + 6, h + 6), 26, fill=(255, 251, 238, 238), outline=(59, 36, 24, 255), width=4)
     g.text((6 + pw - b[0], 6 + ph - b[1]), text, font=f, fill=(59, 36, 24, 255))
+    if im.width > 1020:
+        im = im.resize((1020, int(im.height * 1020 / im.width)), Image.LANCZOS)
     _SP[k] = im
     return im
 
@@ -549,7 +557,7 @@ def s2(ctx, lt, d, ov):
         # the culm being cut: shakes, then tilts and falls
         fall = eio(prog(lt, 3.9, 5.4)) * 1.25
         shake = math.sin(lt * 40) * 2.5 * (1 - prog(lt, 3.6, 3.9)) * (lt > 0.6)
-        bx, by = 650, 1560
+        bx, by = 585, 1560
         ctx.save()
         ctx.translate(bx, by)
         ctx.rotate(fall + shake * 0.004)
@@ -772,7 +780,7 @@ def s3(ctx, lt, d, ov):
 WEAVER_A = Person(fem=True, top=c("7B4FC9"), bottom=c("2CA58D"), seed=9)
 WEAVER_B = Person(fem=False, top=c("E84A3C"), bottom=c("F7F3E8"), towel=c("1E88E5"), seed=10)
 FIXER = Person(fem=False, top=c("F2C230"), bottom=c("2E5FA8"), towel=TERRA, seed=11)
-PART4 = 0.42
+PART4 = 0.25
 
 
 def bg4a(ctx):
@@ -842,7 +850,7 @@ def s4(ctx, lt, d, ov):
         for i, x in enumerate((150, 420, 640, 1050, 1300)):
             potted_plant(ctx, x, 1680 + (i % 2) * 30, 1.0, col=[LEAF, c("3FA34A"), EMERALD_L][i % 3],
                          pot=[TERRA, c("E89A2A"), c("C0392B")][i % 3])
-        FIXER.draw(ctx, 1260, 1660, 1.45, d=1, u=u, pose="tie", face=0.5, lw=4)
+        FIXER.draw(ctx, 1150, 1660, 1.45, d=1, u=u, pose="tie", face=0.5, lw=4)
         chicken(ctx, 760 + 60 * math.sin(u * 0.5), 1760, 1.0, u, d=1)
         ctx.restore()
         chip(ov, "ఇంటి ప్రహరీగా తడికలు", W / 2, 200, l2, 0.3, d2 - 0.5)
@@ -967,17 +975,17 @@ def s5(ctx, lt, d, ov):
     blit(ctx, cached("bg5", bg5))
     bunting(ctx, 40, 1040, 600, 60, u)
     # ladder leaning at the left (reference: sturdy bamboo ladder)
-    pl = back_out(prog(lt, 2.6, 3.2))
+    pl = back_out(prog(lt, 5.2, 5.8))
     if pl > 0:
         ladder(ctx, 130, 1250, 700 * pl, w=120, ang=0.08)
     # items pop onto the table one by one
     items = [
-        (0.4, lambda: round_basket(ctx, 300, 1185, 0.95)),
-        (1.0, lambda: chata(ctx, 560, 1060, 0.9, ang=-0.1, seed=1)),
-        (1.4, lambda: chata(ctx, 780, 1080, 0.85, ang=0.15, seed=4)),
-        (2.0, lambda: round_basket(ctx, 930, 1185, 0.7)),
-        (3.6, lambda: figurine(ctx, 470, 1182, 0.8, 0, u)),
-        (4.2, lambda: figurine(ctx, 700, 1182, 0.75, 1, u)),
+        (3.6, lambda: round_basket(ctx, 300, 1185, 0.95)),
+        (4.4, lambda: chata(ctx, 560, 1060, 0.9, ang=-0.1, seed=1)),
+        (4.7, lambda: chata(ctx, 780, 1080, 0.85, ang=0.15, seed=4)),
+        (3.95, lambda: round_basket(ctx, 930, 1185, 0.7)),
+        (6.25, lambda: figurine(ctx, 470, 1182, 0.8, 0, u)),
+        (6.7, lambda: figurine(ctx, 700, 1182, 0.75, 1, u)),
     ]
     for t0, fn in items:
         p = prog(lt, t0, t0 + 0.5)
@@ -989,7 +997,7 @@ def s5(ctx, lt, d, ov):
         fn()
         ctx.restore()
     # stack of chatas on the ground in front (like the reference photo: five in a ring)
-    pr = prog(lt, 5.0, 5.6)
+    pr = prog(lt, 8.0, 8.7)
     if pr > 0:
         for k in range(5):
             a = k * 2 * PI / 5 + 0.3
@@ -999,10 +1007,10 @@ def s5(ctx, lt, d, ov):
     BUYER1.draw(ctx, bx, 1890, 1.15, d=1, u=u, pose="walk" if lt < d * 0.7 else "stand", face=0.5, lw=4)
     BUYER2.draw(ctx, bx - 150, 1900, 1.15, d=1, u=u + 0.3, pose="walk" if lt < d * 0.7 else "wave", face=0.6, lw=4)
     ctx.restore()
-    chip(ov, "బుట్టలు", 230, 230, lt, 0.6, d - 0.5, dot=(226, 51, 142))
-    chip(ov, "చేటలు", 540, 230, lt, 1.2, d - 0.5, dot=(30, 158, 74))
-    chip(ov, "నిచ్చెనలు", 840, 230, lt, 2.8, d - 0.5, dot=(242, 194, 48))
-    chip(ov, "అలంకరణ బొమ్మలు", W / 2, 330, lt, 3.8, d - 0.5, dot=(30, 136, 229))
+    chip(ov, "బుట్టలు", 230, 230, lt, 3.6, d - 0.5, dot=(226, 51, 142))
+    chip(ov, "చేటలు", 540, 230, lt, 4.4, d - 0.5, dot=(30, 158, 74))
+    chip(ov, "నిచ్చెనలు", 840, 230, lt, 5.15, d - 0.5, dot=(242, 194, 48))
+    chip(ov, "అలంకరణ బొమ్మలు", W / 2, 330, lt, 6.2, d - 0.5, dot=(30, 136, 229))
     chip(ov, "పండుగలు • సంతల్లో ఆదరణ", W / 2, 1990 - 300, lt, d * 0.62, d - 0.4, bg=(226, 51, 142), fg=(255, 255, 255),
          dot=(242, 194, 48))
 
@@ -1063,9 +1071,9 @@ def s6(ctx, lt, d, ov):
                pose="wave" if (i % 2 == 0 or lt > d * 0.6) else "stand", face=0.85, lw=4)
     ctx.restore()
     # place-name chips pop over the three huts (editor labels)
-    chip(ov, "మారేడుమిల్లి", 230, 820, lt, VO_AT[5] - SCENES[5][1] + 1.2, d - 1.0, dot=(226, 51, 142))
-    chip(ov, "చింతూరు", 560, 760, lt, VO_AT[5] - SCENES[5][1] + 2.0, d - 1.0, dot=(30, 158, 74))
-    chip(ov, "కూనవరం", 880, 820, lt, VO_AT[5] - SCENES[5][1] + 2.6, d - 1.0, dot=(242, 194, 48))
+    chip(ov, "మారేడుమిల్లి", 230, 820, lt, VO_AT[5] - SCENES[5][1] + 0.9, d - 1.0, dot=(226, 51, 142))
+    chip(ov, "చింతూరు", 560, 760, lt, VO_AT[5] - SCENES[5][1] + 1.85, d - 1.0, dot=(30, 158, 74))
+    chip(ov, "కూనవరం", 880, 820, lt, VO_AT[5] - SCENES[5][1] + 2.65, d - 1.0, dot=(242, 194, 48))
     # outro
     t0 = d - END_HOLD - 3.2
     p = prog(lt, t0, t0 + 0.6)
