@@ -1,4 +1,4 @@
-"""Compositor / motion graphics for the Sri Gade Lingeshwara Swamy reel.
+"""Compositor / motion graphics for the Sri Gaade Rama Lingeshwara Swamy reel.
 Takes the Blender EXR renders (beauty + depth + light positions) and builds the final frames:
 2.5D depth-parallax camera moves, colour grade + filmic tonemap, bloom, flickering diya glows,
 god rays, particles (dust / embers / incense smoke), light-leak transitions, animated Telugu titles,

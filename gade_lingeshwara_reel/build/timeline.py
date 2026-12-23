@@ -1,4 +1,4 @@
-"""Shared timeline for the Sri Gade Lingeshwara Swamy reel (video compositor + audio mix)."""
+"""Shared timeline for the Sri Gaade Rama Lingeshwara Swamy reel (video compositor + audio mix)."""
 import json
 import os
 
@@ -8,7 +8,7 @@ REN = f"{ROOT}/renders"
 W, H, FPS = 1080, 1920, 30
 
 VO = ["v1", "v2", "v3", "v4", "v5", "v6"]
-VO_LEN = [12.72, 21.44, 17.84, 16.4, 22.08, 16.24]
+VO_LEN = [13.24, 21.44, 17.84, 17.0, 22.08, 16.84]
 LEAD, TAIL, END_HOLD = 0.3, 0.25, 2.6
 
 SCENES = []
@@ -71,7 +71,7 @@ OVER = [
     (VO_AT[2] + 15.6, VO_AT[2] + 17.9, "big", "16 అడుగుల శివలింగం"),
     (VO_AT[3] + 4.0, VO_AT[3] + 9.0, "title", "శ్రీ గాదె రామలింగేశ్వర స్వామి"),
     (VO_AT[4] + 5.2, VO_AT[4] + 11.6, "states", "4 రాష్ట్రాల భక్తులు"),
-    (VO_AT[5] + 13.2, TOTAL, "end", "శ్రీ గాదె రామలింగేశ్వర స్వామి"),
+    (VO_AT[5] + 13.9, TOTAL, "end", "శ్రీ గాదె రామలింగేశ్వర స్వామి"),
 ]
 STATES = [("ఆంధ్రప్రదేశ్", 5.3), ("తెలంగాణ", 6.6), ("ఛత్తీస్‌గఢ్", 7.4), ("ఒడిశా", 8.1)]
 

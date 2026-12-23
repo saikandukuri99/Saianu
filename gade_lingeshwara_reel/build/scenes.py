@@ -1,4 +1,4 @@
-"""Blender (bpy 5.x, Cycles) scene builder for the Sri Gade Lingeshwara Swamy reel.
+"""Blender (bpy 5.x, Cycles) scene builder for the Sri Gaade Rama Lingeshwara Swamy reel.
 Each shot is built procedurally, rendered to a linear EXR (beauty) plus a camera-depth EXR, and the
 2D screen positions of lamps / lights are saved so the compositor can animate flicker, glows and parallax.
 
