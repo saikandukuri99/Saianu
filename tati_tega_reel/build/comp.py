@@ -412,7 +412,7 @@ def render_shot(kind, t, t0, t1):
         a = label(a, t, t0 + 0.8, t1, "పండిన టెంకలు", 300, 1500, "తడి మట్టిలో పాతిపెడతారు", (230, 120, 30))
         return a
     if kind == "cut":
-        a = cam(img("s3_cut"), 1.06 + 0.1 * eio(u), 0.5, 0.55)
+        a = cam(img("s3_cut"), 1.3 + 0.12 * eio(u), 0.5, 0.5)
         # moisture shimmer: soft blue glints drifting in the soil
         r = np.random.default_rng(8)
         pts = []
@@ -432,15 +432,15 @@ def render_shot(kind, t, t0, t1):
         z_sheath = wt(3, "షీత్", 5.5) - t0
         zz = 1.0 + 0.22 * eio(prog(lt, z_sheath - 0.5, z_sheath + 2.5)) - 0.12 * eio(prog(lt, g1 - 1.0, g1 + 1.5))
         a = cam(img(name), zz, 0.5, 0.52)
-        a = label(a, t, z_sheath - 0.2, wt(3, "గింజలోని", 8.5), "కోటిలిడనరీ షీత్", 300, 520, "కిందికి గొట్టం", (230, 120, 30))
-        a = label(a, t, wt(3, "పిండి", 11.0), t1, "భూగర్భ మొలక", 760, 640, "పిండి పదార్థంతో ఉబ్బుతుంది", (120, 170, 60))
+        a = label(a, t, z_sheath - 0.2, wt(3, "గింజలోని", 8.5), "కోటిలిడనరీ షీత్", 290, 1000, "కిందికి గొట్టం", (230, 120, 30))
+        a = label(a, t, wt(3, "పిండి", 11.0), t1, "భూగర్భ మొలక", 800, 1150, "పిండి పదార్థంతో ఉబ్బుతుంది", (120, 170, 60))
         if lt > wt(3, "తేగ", 15.5, 1) - t0 - 0.2 or lt > wt(3, "ఇదే", 16.5) - t0 - 0.3:
             a = label(a, t, wt(3, "ఇదే", 16.5) - 0.4, t1, "ఇదే తేగ!", W / 2, 1520, None, (230, 90, 40), 60)
         # downward arrow pulse beside the sheath while it grows
         if g0 < lt < g1:
             k = prog(lt, g0, g1)
             yb = 900 + 500 * k
-            pts = [(640, yb - 60 * j + 20 * math.sin(t * 6), 6 - j, 0.8 - 0.12 * j) for j in range(6)]
+            pts = [(640, yb - 55 * j + 15 * math.sin(t * 6), 12 - 1.5 * j, 0.9 - 0.13 * j) for j in range(6)]
             a = soft_dots(a, pts, (1.0, 0.75, 0.2))
         return a
     if kind == "dig":
@@ -469,7 +469,7 @@ def render_shot(kind, t, t0, t1):
         a = label(a, t, wt(4, "కొత్త", 25.0) - 0.3, t1, "కొత్త తాటి చెట్టు", W / 2, 300, None, (120, 170, 60), 54)
         return a
     if kind == "plate":
-        a = cam(img("s6_plate"), 1.0 + 0.08 * eio(u), 0.5, 0.5)
+        a = cam(img("s6_plate"), 1.0 + 0.08 * eio(u), 0.5, 0.56)
         a = smoke(a, t, 540, 1500, 10, 16, (1, 1, 1), 0.12, 600, 200)
         a = dust(a, t, 18, 15)
         t_cta = wt(5, "కామెంట్", 9.0) - 0.8
