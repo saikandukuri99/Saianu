@@ -1,0 +1,5 @@
+build/chunks/
+build/__pycache__/
+build/video_noaudio.mp4
+renders/*_preview.png
+renders/t_char*
