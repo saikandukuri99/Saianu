@@ -84,3 +84,14 @@ Scripts are in `source/eai_gcc_v7/`:
   95.7 s is the same picture as v5, re-encoded. The audio is v5's, copied unchanged.
 - `end_card_v6.jpg`: the new end card.
 - Files: `Solix_EAI_GCC_v7_network_bg_1080p_v6.mp4` (in git); the 4K v6 is delivered outside git.
+
+## v7 — end card centred, BUILT FOR GCC chip removed
+
+- The "BUILT FOR GCC · SHARED SERVICES" chip is removed.
+- The Solix logo, ENTERPRISE AI and the headline move down 315 px so the group sits in the
+  vertical centre of the screen. The footer line stays at the bottom.
+- The vacated top area is rebuilt with live network (same method as v6). During the 0.3 s
+  build-in, clean copies of the finished elements fade in at the original's staggered timing
+  (`source/eai_gcc_v7/centre_endcard.py`).
+- Made from the v6 master. Frames before 95.6 s and the audio are unchanged.
+- Files: `Solix_EAI_GCC_v7_network_bg_1080p_v7.mp4` (in git); the 4K v7 is delivered outside git.
