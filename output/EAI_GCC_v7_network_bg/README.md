@@ -71,3 +71,16 @@ Scripts are in `source/eai_gcc_v7/`:
   centred between the tagline and the headline. It follows the scene's slow camera push.
 - Only frames 1968–2129 differ from v4; every other frame is identical.
 - Files: `Solix_EAI_GCC_v7_network_bg_1080p_v5.mp4` (in git); the 4K v5 is delivered outside git.
+
+## v6 — QR code removed from the end card
+
+- The QR code and the three lines beside it ("Scan to book a demo", "See it live at the Solix EAI
+  demo booth.", "Bring us your hardest question.") are removed from frame 2872 (95.7 s) to the end.
+  Everything else on the end card stays: logo, ENTERPRISE AI, headline, BUILT FOR GCC chip and footer.
+- The emptied area is rebuilt from live network taken from the empty right side of the same end
+  card, over a smooth fill of the background. So the network keeps moving there with no patch or
+  pop (`source/eai_gcc_v7/remove_qr.py`).
+- Made from the v5 1080p (the earlier lossless masters were not kept). Every frame before
+  95.7 s is the same picture as v5, re-encoded. The audio is v5's, copied unchanged.
+- `end_card_v6.jpg`: the new end card.
+- Files: `Solix_EAI_GCC_v7_network_bg_1080p_v6.mp4` (in git); the 4K v6 is delivered outside git.
