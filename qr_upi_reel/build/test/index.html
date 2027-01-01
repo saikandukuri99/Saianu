@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const W=1080,H=1920;
+const r=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();const c=new THREE.PerspectiveCamera(40,W/H,0.1,200);c.position.set(0,2,8);
+const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x888888,roughness:.5}),2000);
+const m=new THREE.Matrix4();for(let i=0;i<2000;i++){m.makeTranslation((i%40-20)*1.2,Math.random()*2,-Math.floor(i/40)*1.2);im.setMatrixAt(i,m)}s.add(im);
+const l=new THREE.DirectionalLight(0xffffff,2);l.position.set(5,10,5);l.castShadow=true;l.shadow.mapSize.set(2048,2048);s.add(l);s.add(new THREE.HemisphereLight(0x8899aa,0x222222,1));
+const e=new THREE.Mesh(new THREE.SphereGeometry(.5),new THREE.MeshStandardMaterial({emissive:0xff8800,emissiveIntensity:8}));e.position.set(0,1,4);s.add(e);im.castShadow=im.receiveShadow=true;
+const comp=new EffectComposer(r,new THREE.WebGLRenderTarget(W,H,{type:THREE.HalfFloatType}));comp.addPass(new RenderPass(s,c));comp.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),.8,.4,.9));comp.addPass(new OutputPass());
+window.renderFrame=t=>{c.position.x=Math.sin(t);c.lookAt(0,1,0);comp.render();return r.domElement.toDataURL('image/jpeg',0.92).length};
+window.ready=true;
+</script></body></html>

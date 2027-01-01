@@ -1,0 +1,5 @@
+build/node_modules/
+build/video_noaudio.mp4
+build/chunks.txt
+frames/
+build/__pycache__/
