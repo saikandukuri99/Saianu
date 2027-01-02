@@ -51,5 +51,10 @@ for k, b in enumerate(beats):
             line, st = [], None
 for i in range(len(subs) - 1):
     subs[i][1] = min(subs[i][1] + 0.25, subs[i + 1][0] - 0.04)
+EN = json.load(open(f"{ROOT}/build/subs_en.json"))
+assert len(EN) == len(subs), (len(EN), len(subs))
+for s_, en in zip(subs, EN):
+    s_[2] = en
+subs = [s_ for s_ in subs if s_[2]]
 json.dump({"total": t, "beats": beats, "subs": [s[:3] for s in subs]}, open(f"{ROOT}/build/web/timeline.json", "w"), ensure_ascii=False)
 print("total", round(t, 2), [round(b["s"], 2) for b in beats])

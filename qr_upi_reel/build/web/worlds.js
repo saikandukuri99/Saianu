@@ -574,42 +574,42 @@ export function overlays(T) {
   const O = [];
   const L = (t0, t1, text, x, y, opt = {}) => O.push({ t0, t1, text, x, y, ...opt });
   // beat 1
-  O.push({ kind: 'title', t0: 0.3, t1: c(0, 'ఫోన్', 2.6), text: 'స్కాన్ చేస్తే', x: 540, y: 250, size: 110 });
-  O.push({ kind: 'title', t0: 0.6, t1: c(0, 'ఫోన్', 2.6), text: 'డబ్బులు ఎలా వెళ్తాయి?', x: 540, y: 390, size: 88 });
-  O.push({ kind: 'title', t0: c(0, 'అసలు', 14), t1: B[0].e - 0.1, text: 'అసలు మెకానిజం ఇదే!', x: 540, y: 300, size: 92 });
+  O.push({ kind: 'title', t0: 0.3, t1: c(0, 'ఫోన్', 2.6), text: 'Scan a QR code...', x: 540, y: 250, size: 96 });
+  O.push({ kind: 'title', t0: 0.6, t1: c(0, 'ఫోన్', 2.6), text: 'where does the money go?', x: 540, y: 380, size: 74 });
+  O.push({ kind: 'title', t0: c(0, 'అసలు', 14), t1: B[0].e - 0.1, text: 'The real mechanism!', x: 540, y: 300, size: 92 });
   // beat 2
-  L(c(1, 'డబ్బు', 2.6), c(1, 'కెమెరా', 7.4), 'QR లో డబ్బు ఉండదు', 540, 260, { accent: '#ff6a5a', size: 54 });
-  L(c(1, 'టెక్స్ట్', 6), c(1, 'కెమెరా', 7.4) + 1.5, 'కేవలం టెక్స్ట్ మాత్రమే', 540, 390, { size: 44 });
-  L(c(1, 'UPI', 13.3), B[1].e - 0.3, 'UPI ID', 250, 1380, { sub: 'ఎవరికి వెళ్లాలి', accent: '#7ee0ff', size: 42 });
-  L(c(1, 'పేరు', 14.7), B[1].e - 0.3, 'పేరు', 560, 1500, { sub: 'Ravi Tea Stall', accent: '#ffd479', size: 42 });
-  L(c(1, 'కరెన్సీ', 15.2), B[1].e - 0.3, 'కరెన్సీ', 830, 1380, { sub: 'INR', accent: '#9dffb0', size: 42 });
-  L(c(1, 'అడ్రస్', 19.7), B[1].e - 0.3, 'QR = డిజిటల్ అడ్రస్ కార్డు', 540, 260, { accent: '#ffc94a', size: 50 });
+  L(c(1, 'డబ్బు', 2.6), c(1, 'కెమెరా', 7.4), 'No money inside a QR', 540, 260, { accent: '#ff6a5a', size: 54 });
+  L(c(1, 'టెక్స్ట్', 6), c(1, 'కెమెరా', 7.4) + 1.5, 'Just plain text', 540, 390, { size: 44 });
+  L(c(1, 'UPI', 13.3), B[1].e - 0.3, 'UPI ID', 250, 1380, { sub: 'who gets paid', accent: '#7ee0ff', size: 42 });
+  L(c(1, 'పేరు', 14.7), B[1].e - 0.3, 'Name', 560, 1500, { sub: 'Ravi Tea Stall', accent: '#ffd479', size: 42 });
+  L(c(1, 'కరెన్సీ', 15.2), B[1].e - 0.3, 'Currency', 830, 1380, { sub: 'INR', accent: '#9dffb0', size: 42 });
+  L(c(1, 'అడ్రస్', 19.7), B[1].e - 0.3, 'QR = a digital address card', 540, 260, { accent: '#ffc94a', size: 50 });
   // beat 3
-  L(c(2, 'రిలే', 3.2), c(2, 'ఎన్‌క్రిప్ట్', 6) + 1.2, 'రిలే రేస్ మొదలు!', 540, 250, { accent: '#2fd3ff', size: 54 });
-  L(c(2, 'ఎన్‌క్రిప్ట్', 6) - 0.2, c(2, 'యాప్', 8.5), 'PIN 🔒 ఎన్‌క్రిప్ట్', 540, 380, { size: 44 });
-  L(c(2, 'యాప్', 8.5), c(2, 'NPCI', 9.4), '① మీ UPI యాప్', 540, 250, { accent: '#4fb4ff' });
-  L(c(2, 'NPCI', 9.4), c(2, 'బ్యాంకుకు', 13), '② NPCI – సెంట్రల్ స్విచ్', 540, 250, { accent: '#38ffd0' });
-  L(c(2, 'బ్యాంకుకు', 13.1), c(2, 'వెంటనే', 18), '③ మీ బ్యాంకు', 540, 250, { sub: 'PIN చెక్ ✓  →  డెబిట్', accent: '#ff6a5a' });
-  L(c(2, 'వెంటనే', 18), c(2, 'క్రెడిట్', 22.7), '④ షాపు వాళ్ల బ్యాంకు', 540, 250, { accent: '#44ff9a' });
-  L(c(2, 'క్రెడిట్', 22.7), B[2].e, '+₹20 క్రెడిట్ ✓', 540, 250, { accent: '#44ff9a', size: 54 });
+  L(c(2, 'రిలే', 3.2), c(2, 'ఎన్‌క్రిప్ట్', 6) + 1.2, 'The relay race begins!', 540, 250, { accent: '#2fd3ff', size: 54 });
+  L(c(2, 'ఎన్‌క్రిప్ట్', 6) - 0.2, c(2, 'యాప్', 8.5), 'PIN 🔒 encrypted', 540, 380, { size: 44 });
+  L(c(2, 'యాప్', 8.5), c(2, 'NPCI', 9.4), '① Your UPI app', 540, 250, { accent: '#4fb4ff' });
+  L(c(2, 'NPCI', 9.4), c(2, 'బ్యాంకుకు', 13), '② NPCI – central switch', 540, 250, { accent: '#38ffd0' });
+  L(c(2, 'బ్యాంకుకు', 13.1), c(2, 'వెంటనే', 18), '③ Your bank', 540, 250, { sub: 'PIN check ✓  →  debit', accent: '#ff6a5a' });
+  L(c(2, 'వెంటనే', 18), c(2, 'క్రెడిట్', 22.7), "④ Shop's bank", 540, 250, { accent: '#44ff9a' });
+  L(c(2, 'క్రెడిట్', 22.7), B[2].e, '+₹20 credited ✓', 540, 250, { accent: '#44ff9a', size: 54 });
   // beat 4
-  L(c(3, 'స్పీకర్', 2.4), c(3, 'ట్విస్ట్', 6.5) - 0.3, '"₹20 అందాయి"', 540, 300, { accent: '#44ff9a', size: 54 });
-  L(c(3, 'కదలలేదు', 10.4), c(3, 'లెడ్జర్లలో', 12.6) + 2, 'నిజమైన డబ్బు ఇంకా కదలలేదు!', 540, 260, { accent: '#ffc94a', size: 48 });
-  L(c(3, 'లెడ్జర్లలో', 12.6), c(3, 'లక్షల', 17), 'లెడ్జర్‌లో ఎంట్రీలు మాత్రమే', 540, 390, { size: 42 });
-  L(c(3, 'లక్షల', 17), c(3, 'RBI', 23.3), 'లక్షల లావాదేవీలు → నెట్టింగ్', 540, 260, { accent: '#38ffd0', size: 46 });
-  L(c(3, 'RBI', 23.3), B[3].e, 'RBI సెటిల్‌మెంట్ అకౌంట్లు', 540, 260, { accent: '#ffc94a', size: 48 });
+  L(c(3, 'స్పీకర్', 2.4), c(3, 'ట్విస్ట్', 6.5) - 0.3, '"₹20 received"', 540, 300, { accent: '#44ff9a', size: 54 });
+  L(c(3, 'కదలలేదు', 10.4), c(3, 'లెడ్జర్లలో', 12.6) + 2, 'Real money has not moved yet!', 540, 260, { accent: '#ffc94a', size: 48 });
+  L(c(3, 'లెడ్జర్లలో', 12.6), c(3, 'లక్షల', 17), 'Only ledger entries', 540, 390, { size: 42 });
+  L(c(3, 'లక్షల', 17), c(3, 'RBI', 23.3), 'Lakhs of transactions → netting', 540, 260, { accent: '#38ffd0', size: 46 });
+  L(c(3, 'RBI', 23.3), B[3].e, 'RBI settlement accounts', 540, 260, { accent: '#ffc94a', size: 48 });
   // beat 5
-  L(c(4, 'మూడు', 3), c(4, 'డివైస్', 5), 'UPI కి 3 కవచాలు', 540, 250, { accent: '#2fd3ff', size: 54 });
-  L(c(4, 'డివైస్', 5), c(4, 'రెండు', 10), '① డివైస్ బైండింగ్', 540, 250, { sub: 'ఫోన్ + SIM నంబర్', accent: '#6fe0ff' });
-  L(c(4, 'రెండు', 10), c(4, 'మూడు', 16, 1), '② UPI PIN', 540, 250, { sub: 'ఎన్‌క్రిప్ట్ – బ్యాంకుకు మాత్రమే', accent: '#ffd479' });
-  L(c(4, 'మూడు', 16, 1), c(4, 'గుర్తుంచుకోండి', 19), '③ ప్రత్యేక ట్రాన్సాక్షన్ ID', 540, 250, { accent: '#9dffb0' });
-  L(c(4, 'తీసుకోవడానికి', 20.5), B[4].e, 'డబ్బు తీసుకోవడానికి PIN అవసరం లేదు', 540, 250, { accent: '#ff6a5a', size: 42 });
-  L(c(4, 'అడిగితే', 23.5), B[4].e, 'PIN అడిగితే = మీ డబ్బు పంపడానికే!', 540, 380, { accent: '#ff3a2a', size: 44 });
+  L(c(4, 'మూడు', 3), c(4, 'డివైస్', 5), 'UPI has 3 shields', 540, 250, { accent: '#2fd3ff', size: 54 });
+  L(c(4, 'డివైస్', 5), c(4, 'రెండు', 10), '① Device binding', 540, 250, { sub: 'phone + SIM number', accent: '#6fe0ff' });
+  L(c(4, 'రెండు', 10), c(4, 'మూడు', 16, 1), '② UPI PIN', 540, 250, { sub: 'encrypted – only your bank sees it', accent: '#ffd479' });
+  L(c(4, 'మూడు', 16, 1), c(4, 'గుర్తుంచుకోండి', 19), '③ Unique transaction ID', 540, 250, { accent: '#9dffb0' });
+  L(c(4, 'తీసుకోవడానికి', 20.5), B[4].e, 'Receiving money never needs a PIN', 540, 250, { accent: '#ff6a5a', size: 42 });
+  L(c(4, 'అడిగితే', 23.5), B[4].e, 'Asked for a PIN = you are SENDING money!', 540, 380, { accent: '#ff3a2a', size: 44 });
   // beat 6
-  L(c(5, 'వ్యవస్థ', 3), c(5, 'వీడియోలో', 5), 'ఒక స్కాన్ వెనుక పెద్ద వ్యవస్థ', 540, 260, { accent: '#2fd3ff', size: 46 });
-  O.push({ kind: 'title', t0: c(5, 'వీడియోలో', 5), t1: c(5, 'సబ్‌స్క్రైబ్', 12) - 0.2, text: 'నెక్స్ట్ వీడియో', x: 540, y: 250, size: 76, fg: '#ffd9a0' });
-  O.push({ kind: 'title', t0: c(5, 'LPG', 5.8), t1: c(5, 'సబ్‌స్క్రైబ్', 12) - 0.2, text: 'LPG సిలిండర్ సైన్స్', x: 540, y: 370, size: 84 });
+  L(c(5, 'వ్యవస్థ', 3), c(5, 'వీడియోలో', 5), 'A huge system behind one scan', 540, 260, { accent: '#2fd3ff', size: 46 });
+  O.push({ kind: 'title', t0: c(5, 'వీడియోలో', 5), t1: c(5, 'సబ్‌స్క్రైబ్', 12) - 0.2, text: 'Next video', x: 540, y: 250, size: 76, fg: '#ffd9a0' });
+  O.push({ kind: 'title', t0: c(5, 'LPG', 5.8), t1: c(5, 'సబ్‌స్క్రైబ్', 12) - 0.2, text: 'The science of an LPG cylinder', x: 540, y: 370, size: 62 });
   O.push({ kind: 'title', t0: c(5, 'Vishleshana', 11), t1: B[5].e, text: 'The Vishleshana', x: 540, y: 290, size: 100, fg: '#ffffff', glow: 'rgba(47,211,255,0.9)' });
-  L(c(5, 'సబ్‌స్క్రైబ్', 12), B[5].e, '🔔 సబ్‌స్క్రైబ్ చేయండి', 540, 430, { accent: '#ff3a2a', size: 50 });
+  L(c(5, 'సబ్‌స్క్రైబ్', 12), B[5].e, '🔔 Subscribe', 540, 430, { accent: '#ff3a2a', size: 50 });
   return O;
 }

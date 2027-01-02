@@ -3,7 +3,7 @@
 A 9:16 (1080x1920, 30 fps) Telugu explainer reel, about 145 s long. Every frame is rendered by a time-deterministic Three.js/WebGL scene in headless Chromium.
 
 - `QR_UPI_9x16.mp4`: the final reel, with the VO, music and SFX mixed at −14 LUFS.
-- `QR_UPI_9x16.te.srt`: Telugu subtitles. They are also burned into the video.
+- `QR_UPI_9x16.te.srt`: English subtitles (Telugu VO). They are also burned into the video, and all on-screen labels are in English. Rain was removed in this version.
 
 ## Beats
 1. **Hook / scan:** a rainy tea stall, POV phone, scan, PIN, green tick.

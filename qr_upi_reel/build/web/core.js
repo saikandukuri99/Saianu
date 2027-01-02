@@ -263,7 +263,7 @@ export function wetGroundMaterial(set, opts = {}) {
   const mat = new THREE.MeshStandardMaterial({ map: set.map, roughnessMap: set.roughnessMap, normalMap: set.normalMap, roughness: 1, metalness: 0, normalScale: new THREE.Vector2(0.8, 0.8) });
   const U = {
     uTime: { value: 0 }, uRefl: { value: null }, uTexM: { value: new THREE.Matrix4() }, uWet: { value: opts.wet ?? 1 },
-    uPuddle: { value: opts.puddle ?? 0.18 }, uRipple: { value: opts.ripple ?? 1 }, uReflStr: { value: opts.reflStr ?? 1 },
+    uPuddle: { value: opts.puddle ?? 0.18 }, uRipple: { value: 0 }, uReflStr: { value: opts.reflStr ?? 1 },
   };
   mat.userData.U = U;
   mat.onBeforeCompile = (sh) => {
@@ -381,6 +381,7 @@ export function makeRain(n = 9000, box = [30, 14, 40], center = [0, 0, -10], see
   });
   const mesh = new THREE.Mesh(g, m);
   mesh.frustumCulled = false;
+  mesh.visible = false; mesh.onBeforeRender = () => {}; mesh.userData.off = true; // rain disabled
   return mesh;
 }
 

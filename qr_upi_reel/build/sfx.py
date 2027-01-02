@@ -65,9 +65,9 @@ def noise(d):
 # ---------------------------------------------------------------- SFX
 s0, s1, s2, s3, s4, s5 = [b["s"] for b in B]
 # rain ambience on street / security / cylinder beats; low city hum on network beats
-rain = hp(noise(T + 1), 900) * 0.05 + bp(noise(T + 1), 200, 900) * 0.04
+rain = np.zeros(int((T + 1) * SR))  # rain removed
 drops = np.zeros_like(rain)
-for _ in range(int(T * 25)):
+for _ in range(0):
     i = rs.integers(0, len(drops) - 2000)
     drops[i : i + 600] += tone(2500 + rs.random() * 3000, 600 / SR, decay=200)[:600] * rs.random() * 0.15
 rain = rain + drops

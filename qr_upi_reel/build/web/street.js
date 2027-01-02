@@ -274,7 +274,7 @@ export function buildStreet(ctx) {
     n: 500, seed: 12, color: [0.7, 0.75, 0.85], size: 0.012, additive: true, drag: 0.1,
     emit: (i, r) => ({ te: r() * 200, life: 0.6, p: [5.15 + r() * 0.08, 2.55, -2 + r() * 4], v: [0, -0.5, 0], s: 1 + r() }),
   });
-  scene.add(drips);
+  drips.visible = false;
 
   // --- POV phone (child of camera)
   const phone = new THREE.Group(); camera.add(phone); scene.add(camera);
@@ -329,7 +329,7 @@ export function buildStreet(ctx) {
     }
     // water droplets on glass
     const dr = rng(42);
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 0; i++) {
       const x = dr() * w, sp = dr() * 0.15, y = ((dr() * h + t * sp * 200) % h), r = 4 + dr() * 10;
       const gg = g.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r);
       gg.addColorStop(0, 'rgba(255,255,255,0.55)'); gg.addColorStop(0.6, 'rgba(255,255,255,0.08)'); gg.addColorStop(1, 'rgba(0,0,0,0.15)');

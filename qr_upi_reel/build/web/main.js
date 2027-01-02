@@ -81,7 +81,7 @@ async function boot() {
     for (const [a, b, txt] of T.subs) {
       if (t >= a - 0.1 && t <= b + 0.1) {
         const op = Math.min(prog(t, a - 0.1, a + 0.12), 1 - prog(t, b - 0.05, b + 0.1));
-        g2.save(); g2.globalAlpha = clamp(op); g2.font = `600 ${50 * S}px "Noto Sans Telugu"`;
+        g2.save(); g2.globalAlpha = clamp(op); g2.font = `600 ${46 * S}px "Noto Sans Telugu", sans-serif`;
         const w = Math.min(g2.measureText(txt).width + 60 * S, W - 40 * S), h = 84 * S, y = 1730 * S;
         g2.fillStyle = 'rgba(6,10,16,0.74)'; roundRect(g2, W / 2 - w / 2, y - h / 2, w, h, 24 * S); g2.fill();
         g2.fillStyle = '#fff'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(txt, W / 2, y + 2 * S, W - 80 * S); g2.restore();
